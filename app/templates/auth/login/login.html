@@ -1,0 +1,40 @@
+{% extends "base.html" %} {% block content %}
+<form
+    method="post"
+    action="/login"
+    class="bg-white p-6 rounded shadow space-y-4 max-w-sm mx-auto mt-10"
+>
+    <h2 class="text-xl font-semibold text-center">Вход</h2>
+
+    {% if error %}
+    <p class="text-red-500 text-sm text-center">{{ error }}</p>
+    {% endif %}
+
+    <input
+        name="username"
+        placeholder="Username"
+        value="{{ username|default('') }}"
+        required
+        class="w-full border p-2 rounded"
+    />
+
+    <input
+        type="password"
+        name="password"
+        placeholder="Password"
+        required
+        class="w-full border p-2 rounded"
+    />
+
+    <button
+        class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+    >
+        Войти
+    </button>
+
+    <p class="text-sm text-center">
+        Нет аккаунта?
+        <a href="/register" class="text-blue-600 underline">Регистрация</a>
+    </p>
+</form>
+{% endblock %}
