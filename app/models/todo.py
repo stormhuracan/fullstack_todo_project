@@ -1,20 +1,31 @@
-from sqlalchemy import Column, Integer, String, Boolean, DateTime, ForeignKey
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from app.models.user import User  # путь подставь свой
+
+
+from sqlalchemy import TIMESTAMP, Boolean, Column, DateTime, ForeignKey, Integer, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
-from sqlalchemy.orm import relationship
 
 from app.db.base_class import Base
-
-
 
 
 class Todo(Base):
     __tablename__ = "todos"
 
-    id = Column(Integer, primary_key=True, index=True)
-    title = Column(String, nullable=False)
-    description = Column(String, nullable=True)
-    completed = Column(Boolean, default=False)
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
-    owner_id = Column(Integer, ForeignKey("users.id"))
+    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    title: Mapped[str] = mapped_column(nullable=False)
+    description: Mapped[str] = mapped_column(nullable=True)
+    completed: Mapped[bool] = mapped_column(default=False)
+    created_at: Mapped[DateTime] = mapped_column(
+        TIMESTAMP(timezone=True), server_default=func.now()
+    )
+    due_at: Mapped[DateTime] = mapped_column(TIMESTAMP(timezone=True), nullable=True)
+    notify_at: Mapped[DateTime] = mapped_column(TIMESTAMP(timezone=True), nullable=True)
+    completed_at: Mapped[DateTime] = mapped_column(
+        TIMESTAMP(timezone=True), nullable=True
+    )
 
-    owner = relationship("User", back_populates="todos")
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    owner: Mapped["User"] = relationship("User", back_populates="todos")

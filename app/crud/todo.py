@@ -1,3 +1,5 @@
+from typing import Optional
+
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
@@ -12,39 +14,33 @@ async def get_all_tasks(session: AsyncSession):
 
 
 # Получить задачу по id
-async def get_todo(session: AsyncSession, todo_id: int):
+async def get_todo(session: AsyncSession, todo_id: int) -> Optional[Todo]:
     return await session.get(Todo, todo_id)
 
 
-
+# Получить все таски для юзера
 async def get_user_todos(session: AsyncSession, user_id: int):
-    result = await session.execute(
-        select(Todo).where(Todo.owner_id == user_id)
-    )
-    return result.scalars().all()
-
-
-async def get_tasks_by_user(session: AsyncSession, user_id: int):
     result = await session.execute(select(Todo).where(Todo.owner_id == user_id))
     return result.scalars().all()
+
 
 # Создать задачу
 async def create_task(session: AsyncSession, todo_data: TodoCreate):
     todo = Todo(**todo_data.model_dump())
-    session.add(todo)
-    await session.commit()
-    await session.refresh(todo)
+    session.add(todo)  # ⬅️ добавить в сессию
+    await session.flush()  # ⬅️ присвоит id и отправит SQL в БД
     return todo
 
 
 # Обновить задачу
-async def update_todo(session: AsyncSession, todo_id: int, todo_data: TodoUpdate):
+async def update_todo(session: AsyncSession, todo_id: int, update_data: dict):
     todo = await session.get(Todo, todo_id)
     if not todo:
         return None
-    for key, value in todo_data.model_dump(exclude_unset=True).items():
+
+    for key, value in update_data.items():
         setattr(todo, key, value)
-    session.add(todo)
+
     await session.commit()
     await session.refresh(todo)
     return todo

@@ -1,15 +1,24 @@
-from pydantic import BaseSettings
+from pathlib import Path
 
-class Settings(BaseSettings): # type: ignore
-    database_url: str
-    secret_key: str
+from pydantic_settings import BaseSettings
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    database_url: str = "changeme"
+    secret_key: str = "changeme"
     debug: bool = False
+    telegram_bot_token: str = "changeme"
+    telegram_bot_username: str = "changeme"
 
-    # Новый синтаксис для Pydantic 2
-    model_config = {
-        "env_file": ".env",
-        "env_file_encoding": "utf-8"
-    }
+    redis_host: str = "changeme"
+    redis_port: int = 6379
 
-# Создаём объект настроек
+    celery_broker_url: str = "changeme"
+    celery_result_backend: str = "changeme"
+
+    model_config = {"env_file": BASE_DIR / ".env", "env_file_encoding": "utf-8"}
+
+
 settings = Settings()

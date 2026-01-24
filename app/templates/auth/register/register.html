@@ -1,51 +1,173 @@
-{% extends "base.html" %} {% block title %}Register{% endblock %} {% block
-content %}
-<div class="max-w-sm mx-auto mt-20 p-6 bg-white shadow rounded-lg">
-    <h2 class="text-xl font-semibold mb-4">Регистрация</h2>
-    <form id="register-form" class="flex flex-col gap-2">
-        <input
-            type="text"
-            id="username"
-            placeholder="Имя пользователя"
-            required
-            class="border rounded px-3 py-2"
-        />
-        <input
-            type="password"
-            id="password"
-            placeholder="Введите пароль"
-            required
-            class="border rounded px-3 py-2"
-        />
-        <input
-            type="password"
-            id="password2"
-            placeholder="Подтвердите пароль"
-            required
-            class="border rounded px-3 py-2"
-        />
-        <button
-            type="submit"
-            class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+{% extends "base.html" %} {% block title %}Register - Tasks{% endblock %} {%
+block content %}
+
+<div class="max-w-md mx-auto mt-20">
+    <!-- Register Card -->
+    <div
+        class="bg-zinc-900/50 border border-zinc-800/50 rounded-xl p-8 backdrop-blur-sm"
+    >
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div
+                class="w-14 h-14 mx-auto mb-4 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center"
+            >
+                <svg
+                    class="w-7 h-7 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    stroke-width="2.5"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"
+                    ></path>
+                </svg>
+            </div>
+            <h2 class="text-2xl font-semibold text-white mb-2">
+                Create Account
+            </h2>
+            <p class="text-sm text-zinc-400">
+                Join us to start organizing your tasks
+            </p>
+        </div>
+
+        <!-- Error Message -->
+        <div
+            id="error-message"
+            class="hidden mb-6 p-3 bg-red-500/10 border border-red-500/30 rounded-lg"
         >
-            Зарегистрироваться
-        </button>
-    </form>
+            <p class="text-sm text-red-400 text-center"></p>
+        </div>
+
+        <!-- Register Form -->
+        <form id="register-form" class="space-y-5">
+            <!-- Username -->
+            <div class="space-y-2">
+                <label
+                    for="username"
+                    class="block text-sm font-medium text-zinc-300"
+                    >Username</label
+                >
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Choose a username"
+                    required
+                    autofocus
+                    class="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/20 transition-colors"
+                />
+            </div>
+
+            <!-- Password -->
+            <div class="space-y-2">
+                <label
+                    for="password"
+                    class="block text-sm font-medium text-zinc-300"
+                    >Password</label
+                >
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    required
+                    class="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/20 transition-colors"
+                />
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="space-y-2">
+                <label
+                    for="password2"
+                    class="block text-sm font-medium text-zinc-300"
+                    >Confirm Password</label
+                >
+                <input
+                    type="password"
+                    id="password2"
+                    name="password2"
+                    placeholder="Confirm your password"
+                    required
+                    class="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/20 transition-colors"
+                />
+            </div>
+
+            <!-- Submit Button -->
+            <button
+                type="submit"
+                id="submit-btn"
+                class="w-full px-6 py-3 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white text-sm font-semibold rounded-lg transition-all duration-200 accent-glow"
+            >
+                <span id="submit-text">Create Account</span>
+            </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="relative my-6">
+            <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-zinc-800"></div>
+            </div>
+            <div class="relative flex justify-center text-xs">
+                <span class="px-2 bg-zinc-900/50 text-zinc-500"
+                    >Already have an account?</span
+                >
+            </div>
+        </div>
+
+        <!-- Login Link -->
+        <a
+            href="/login"
+            class="block w-full px-6 py-2.5 bg-zinc-800/50 hover:bg-zinc-800 text-zinc-300 hover:text-white text-sm font-medium rounded-lg transition-colors text-center border border-zinc-700/50"
+        >
+            Sign In
+        </a>
+    </div>
+
+    <!-- Footer Note -->
+    <p class="text-center text-xs text-zinc-500 mt-6">
+        By creating an account, you agree to our Terms of Service
+    </p>
 </div>
+
 <script>
     document
         .getElementById("register-form")
         .addEventListener("submit", async (e) => {
             e.preventDefault();
 
+            const submitBtn = document.getElementById("submit-btn");
+            const submitText = document.getElementById("submit-text");
+            const errorMessage = document.getElementById("error-message");
+
             const username = document.getElementById("username").value.trim();
             const password = document.getElementById("password").value.trim();
             const password2 = document.getElementById("password2").value.trim();
 
-            if (password !== password2) {
-                alert("Passwords do not match!");
+            // Hide previous errors
+            errorMessage.classList.add("hidden");
+
+            // Validation
+            if (!username || !password || !password2) {
+                showError("All fields are required");
                 return;
             }
+
+            if (password !== password2) {
+                showError("Passwords do not match");
+                return;
+            }
+
+            if (password.length < 6) {
+                showError("Password must be at least 6 characters");
+                return;
+            }
+
+            // Show loading state
+            submitBtn.disabled = true;
+            submitText.textContent = "Creating...";
 
             try {
                 const response = await fetch("/register", {
@@ -54,16 +176,50 @@ content %}
                 });
 
                 if (response.ok) {
-                    alert("User registered successfully!");
-                    window.location.href = "/login"; // редирект на логин
+                    submitText.textContent = "Success!";
+                    setTimeout(() => {
+                        window.location.href = "/login";
+                    }, 500);
                 } else {
                     const data = await response.json();
-                    alert(data.detail || "Registration failed");
+                    showError(data.detail || "Registration failed");
+                    submitBtn.disabled = false;
+                    submitText.textContent = "Create Account";
                 }
             } catch (err) {
                 console.error(err);
-                alert("Network error");
+                showError("Network error. Please try again.");
+                submitBtn.disabled = false;
+                submitText.textContent = "Create Account";
             }
         });
+
+    function showError(message) {
+        const errorMessage = document.getElementById("error-message");
+        errorMessage.querySelector("p").textContent = message;
+        errorMessage.classList.remove("hidden");
+
+        // Shake animation
+        errorMessage.style.animation = "shake 0.3s";
+        setTimeout(() => {
+            errorMessage.style.animation = "";
+        }, 300);
+    }
 </script>
+
+<style>
+    @keyframes shake {
+        0%,
+        100% {
+            transform: translateX(0);
+        }
+        25% {
+            transform: translateX(-4px);
+        }
+        75% {
+            transform: translateX(4px);
+        }
+    }
+</style>
+
 {% endblock %}

@@ -16,6 +16,7 @@
     >
         <form id="todo-form" class="space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Title -->
                 <div class="space-y-2">
                     <input
                         type="text"
@@ -26,6 +27,8 @@
                         class="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/20 transition-colors"
                     />
                 </div>
+
+                <!-- Description -->
                 <div class="space-y-2">
                     <input
                         type="text"
@@ -35,7 +38,68 @@
                         class="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/20 transition-colors"
                     />
                 </div>
+
+                <!-- Deadline - УБРАТЬ mb-1 из лейбла -->
+                <div class="space-y-2">
+                    <label
+                        for="due_at"
+                        class="text-xs text-zinc-400 flex items-center gap-2"
+                    >
+                        <span>Deadline (optional)</span>
+                        <span
+                            id="user-tz-display"
+                            class="text-violet-400 text-xs font-medium px-2 py-1 bg-violet-500/10 rounded"
+                        >
+                            Loading...
+                        </span>
+                    </label>
+                    <input
+                        type="datetime-local"
+                        id="due_at"
+                        name="due_at"
+                        class="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/20 transition-colors"
+                    />
+                </div>
+
+                <!-- Notifications -->
+                <div class="space-y-2">
+                    <!-- Чекбокс и текст - УБРАТЬ pt-1, добавить h-6 для фиксированной высоты -->
+                    <!-- Чекбокс - УБРАТЬ checked -->
+                    <div class="flex items-center gap-2 h-6">
+                        <input
+                            type="checkbox"
+                            id="enable-notify"
+                            name="enable-notify"
+                            class="w-4 h-4 rounded border-zinc-700 bg-zinc-900 text-violet-500 focus:ring-violet-500/20 focus:ring-2 focus:ring-offset-0"
+                        />
+                        <label
+                            for="enable-notify"
+                            class="text-xs text-zinc-400 cursor-pointer"
+                        >
+                            Enable notification
+                        </label>
+                    </div>
+                    <!-- Input field - добавить атрибут для инициализации -->
+                    <input
+                        type="datetime-local"
+                        id="notify_at"
+                        name="notify_at"
+                        class="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        placeholder="Notification time (30 min before deadline by default)"
+                        disabled
+                        style="display: none"
+                    />
+                </div>
             </div>
+
+            <!-- Timezone info -->
+            <div class="text-xs text-zinc-500 pt-2 border-t border-zinc-800/50">
+                <p>
+                    Times are in your local timezone. Default notification: 30
+                    minutes before deadline.
+                </p>
+            </div>
+
             <button
                 type="submit"
                 id="submit-btn"
@@ -104,6 +168,51 @@
         </div>
     </div>
 
+    <!-- Telegram Integration -->
+    <div
+        id="telegram-box"
+        class="bg-zinc-900/50 border border-zinc-800/50 rounded-xl p-6 backdrop-blur-sm space-y-4"
+    >
+        <div class="flex items-center justify-between">
+            <div>
+                <h3 class="text-sm font-medium text-white">
+                    Telegram notifications
+                </h3>
+                <p id="tg-status-text" class="text-xs text-zinc-400 mt-1">
+                    Checking status...
+                </p>
+            </div>
+
+            <button
+                id="tg-action-btn"
+                class="px-4 py-2 text-sm rounded-lg bg-violet-600 hover:bg-violet-500 text-white transition hidden"
+            >
+                Connect
+            </button>
+        </div>
+
+        <div
+            id="tg-code-box"
+            class="hidden text-sm bg-zinc-950 border border-zinc-800 rounded-lg p-4 space-y-3"
+        >
+            <p class="text-zinc-400">Open our bot and send this command:</p>
+
+            <a
+                id="tg-bot-link"
+                href="#"
+                target="_blank"
+                class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500 hover:bg-blue-600 transition font-medium text-white text-sm"
+            >
+                Open Telegram bot
+            </a>
+
+            <code
+                id="tg-code"
+                class="block text-violet-400 font-mono select-all"
+            ></code>
+        </div>
+    </div>
+
     <!-- Tasks List -->
     <ul id="todo-list" class="space-y-3">
         {% for todo in todos %}
@@ -111,6 +220,24 @@
             data-id="{{ todo.id }}"
             class="todo-item group bg-zinc-900/30 border border-zinc-800/50 rounded-lg p-4 hover:border-zinc-700/50 hover:bg-zinc-900/50 transition-all {% if todo.completed %}opacity-60{% endif %}"
         >
+            <!-- Deadline Section - ПОДНЯТЫЙ ВВЕРХ -->
+            {% if todo.due_at %}
+            <div class="deadline-info flex items-center gap-2 mb-2">
+                <!-- Добавил mb-2 для отступа -->
+                <span class="text-xs text-zinc-500">
+                    Deadline:
+                    <span
+                        class="deadline-time"
+                        data-deadline="{{ todo.due_at | to_iso_with_tz }}"
+                    ></span>
+                </span>
+                <span
+                    class="text-xs text-amber-400 ml-2"
+                    data-due="{{ todo.due_at | to_iso_with_tz }}"
+                ></span>
+            </div>
+            {% endif %}
+
             <div class="flex items-start gap-4">
                 <!-- Checkbox -->
                 <button class="toggle-btn flex-shrink-0 mt-0.5">
@@ -154,8 +281,10 @@
                             <div class="flex items-center gap-2 mt-2">
                                 {% if todo.created_at %}
                                 <span class="text-xs text-zinc-500">
-                                    {{ todo.created_at.strftime('%b %d, %H:%M')
-                                    }}
+                                    <span
+                                        class="created-time"
+                                        data-created="{{ todo.created_at | to_iso_with_tz }}"
+                                    ></span>
                                 </span>
                                 {% endif %} {% if todo.completed %}
                                 <span
@@ -215,6 +344,7 @@
                     </div>
                 </div>
             </div>
+            <!-- Закрывающий тег для flex items-start gap-4 -->
         </li>
         {% endfor %}
 
@@ -300,6 +430,11 @@
 <script>
     document.addEventListener("DOMContentLoaded", () => {
         const form = document.getElementById("todo-form");
+        const dueAtInput = document.getElementById("due_at");
+        const notifyAtInput = document.getElementById("notify_at");
+        const enableNotifyCheckbox = document.getElementById("enable-notify");
+        const titleInput = document.getElementById("title");
+        const descriptionInput = document.getElementById("description");
         const list = document.getElementById("todo-list");
         const deleteModal = document.getElementById("delete-modal");
         const confirmBtn = document.getElementById("confirm-delete");
@@ -307,26 +442,257 @@
 
         let todoToDelete = null;
 
-        // Add Task
+        // ==================== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ====================
+
+        function handleAuthError(response) {
+            if (response.status === 401) {
+                alert("Session expired. Please login again.");
+                window.location.href = "/login";
+                return true;
+            }
+            return false;
+        }
+
+        // ==================== ИНИЦИАЛИЗАЦИЯ ====================
+
+        // 1. Инициализация timezone
+        const userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const tzBadge = document.getElementById("user-tz-display");
+        if (tzBadge) {
+            tzBadge.textContent = userTimezone;
+        }
+
+        // 2. Установка дефолтных значений для due_at
+        function setDefaultDueAt() {
+            const now = new Date();
+            const fiveMinutesLater = new Date(now.getTime() + 5 * 60 * 1000);
+            const dueYear = fiveMinutesLater.getFullYear();
+            const dueMonth = String(fiveMinutesLater.getMonth() + 1).padStart(
+                2,
+                "0",
+            );
+            const dueDay = String(fiveMinutesLater.getDate()).padStart(2, "0");
+            const dueHours = String(fiveMinutesLater.getHours()).padStart(
+                2,
+                "0",
+            );
+            const dueMinutes = String(fiveMinutesLater.getMinutes()).padStart(
+                2,
+                "0",
+            );
+
+            if (dueAtInput) {
+                dueAtInput.value = `${dueYear}-${dueMonth}-${dueDay}T${dueHours}:${dueMinutes}`;
+            }
+        }
+
+        // 3. Установка значения для notify_at
+        function updateNotifyAtValue() {
+            if (!dueAtInput || !notifyAtInput) return;
+
+            if (enableNotifyCheckbox.checked && dueAtInput.value) {
+                const deadlineDate = new Date(dueAtInput.value);
+                const notifyDate = new Date(
+                    deadlineDate.getTime() - 30 * 60 * 1000,
+                );
+
+                if (notifyDate > new Date()) {
+                    const notifyYear = notifyDate.getFullYear();
+                    const notifyMonth = String(
+                        notifyDate.getMonth() + 1,
+                    ).padStart(2, "0");
+                    const notifyDay = String(notifyDate.getDate()).padStart(
+                        2,
+                        "0",
+                    );
+                    const notifyHours = String(notifyDate.getHours()).padStart(
+                        2,
+                        "0",
+                    );
+                    const notifyMinutes = String(
+                        notifyDate.getMinutes(),
+                    ).padStart(2, "0");
+
+                    notifyAtInput.value = `${notifyYear}-${notifyMonth}-${notifyDay}T${notifyHours}:${notifyMinutes}`;
+                } else {
+                    notifyAtInput.value = "";
+                }
+            } else {
+                notifyAtInput.value = "";
+            }
+        }
+
+        // 4. Управление активностью поля notify_at
+        function toggleNotifyAtField() {
+            if (enableNotifyCheckbox.checked) {
+                // Чекбокс ВКЛЮЧЕН: активируем поле
+                notifyAtInput.disabled = false;
+                notifyAtInput.classList.remove(
+                    "opacity-50",
+                    "cursor-not-allowed",
+                );
+
+                // ВАЖНО: Сразу вызываем автозаполнение при включении
+                autoSetNotifyTime();
+            } else {
+                // Чекбокс ВЫКЛЮЧЕН: деактивируем поле
+                notifyAtInput.disabled = true;
+                notifyAtInput.classList.add("opacity-50", "cursor-not-allowed");
+                notifyAtInput.value = "";
+            }
+        }
+
+        enableNotifyCheckbox.addEventListener("click", function (e) {
+            setTimeout(() => {
+                if (this.checked) {
+                    autoSetNotifyTime();
+                }
+            }, 10);
+        });
+
+        // 5. Автоматическая установка времени уведомления
+        function autoSetNotifyTime() {
+            if (!dueAtInput || !notifyAtInput) return;
+
+            // Проверяем, установлен ли дедлайн
+            if (dueAtInput.value) {
+                const deadlineDate = new Date(dueAtInput.value);
+                const notifyDate = new Date(
+                    deadlineDate.getTime() - 30 * 60 * 1000,
+                ); // 30 минут до
+
+                // Проверяем, что время уведомления в будущем
+                const now = new Date();
+                if (notifyDate > now) {
+                    const notifyYear = notifyDate.getFullYear();
+                    const notifyMonth = String(
+                        notifyDate.getMonth() + 1,
+                    ).padStart(2, "0");
+                    const notifyDay = String(notifyDate.getDate()).padStart(
+                        2,
+                        "0",
+                    );
+                    const notifyHours = String(notifyDate.getHours()).padStart(
+                        2,
+                        "0",
+                    );
+                    const notifyMinutes = String(
+                        notifyDate.getMinutes(),
+                    ).padStart(2, "0");
+
+                    notifyAtInput.value = `${notifyYear}-${notifyMonth}-${notifyDay}T${notifyHours}:${notifyMinutes}`;
+                } else {
+                    // Если уведомление было бы в прошлом, оставляем пустым
+                    notifyAtInput.value = "";
+                }
+            } else {
+                // Если дедлайн не установлен, оставляем пустым
+                notifyAtInput.value = "";
+            }
+        }
+
+        // 5. Инициализация формы
+        function initializeForm() {
+            // Устанавливаем due_at
+            setDefaultDueAt();
+
+            // Чекбокс ВЫКЛЮЧЕН по умолчанию
+            enableNotifyCheckbox.checked = false;
+
+            // Настраиваем состояние поля notify_at
+            toggleNotifyAtField();
+
+            // ПОКАЗЫВАЕМ поле после инициализации
+            setTimeout(() => {
+                notifyAtInput.style.display = "block";
+            }, 10);
+        }
+
+        // СРАЗУ вызываем инициализацию
+        initializeForm();
+
+        // ==================== СОБЫТИЯ ====================
+
+        // Изменение due_at
+        if (dueAtInput) {
+            dueAtInput.addEventListener("change", () => {
+                // Если чекбокс включен И дедлайн изменился, обновляем notify_at
+                if (enableNotifyCheckbox.checked && dueAtInput.value) {
+                    autoSetNotifyTime();
+                }
+            });
+        }
+
+        // Изменение чекбокса
+        if (enableNotifyCheckbox) {
+            enableNotifyCheckbox.addEventListener(
+                "change",
+                toggleNotifyAtField,
+            );
+        }
+
+        // Submit формы
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
-
-            const button = document.getElementById("submit-btn");
-            const submitText = document.getElementById("submit-text");
-            const submitIcon = document.getElementById("submit-icon");
-            const submitSpinner = document.getElementById("submit-spinner");
-            const titleInput = document.getElementById("title");
-            const descriptionInput = document.getElementById("description");
-
+            const dueAtValue = dueAtInput.value;
+            const deadlineDate = new Date(dueAtValue);
             const title = titleInput.value.trim();
             const description = descriptionInput.value.trim();
+            const notifyAtValue = enableNotifyCheckbox.checked
+                ? notifyAtInput.value
+                : null;
 
             if (!title) {
                 titleInput.focus();
                 return;
             }
 
-            button.disabled = true;
+            // Валидация дат
+            if (dueAtValue) {
+                const deadlineDate = new Date(dueAtValue);
+                const now = new Date();
+
+                if (deadlineDate <= now) {
+                    alert("Please select a future date and time for deadline");
+                    dueAtInput.focus();
+                    return;
+                }
+
+                if (notifyAtValue) {
+                    const notifyDate = new Date(notifyAtValue);
+
+                    if (notifyDate <= now) {
+                        alert("Notification time must be in the future");
+                        notifyAtInput.focus();
+                        return;
+                    }
+
+                    if (notifyDate >= deadlineDate) {
+                        alert("Notification time must be before the deadline");
+                        notifyAtInput.focus();
+                        return;
+                    }
+                }
+            }
+
+            // Подготавливаем данные
+            const data = {
+                title,
+                description: description || null,
+                due_at: deadlineDate.toISOString(), // Отправляем в UTC!
+                notify_at: notifyAtValue,
+                user_timezone: userTimezone,
+            };
+
+            console.log("Sending data:", data);
+
+            // Блокируем кнопку
+            const submitBtn = document.getElementById("submit-btn");
+            const submitText = document.getElementById("submit-text");
+            const submitIcon = document.getElementById("submit-icon");
+            const submitSpinner = document.getElementById("submit-spinner");
+
+            submitBtn.disabled = true;
             submitText.textContent = "Adding...";
             submitIcon.classList.add("hidden");
             submitSpinner.classList.remove("hidden");
@@ -334,17 +700,33 @@
             try {
                 const response = await fetch("/add", {
                     method: "POST",
-                    body: new URLSearchParams({ title, description }),
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data),
                 });
 
+                if (handleAuthError(response)) return;
+
                 if (response.ok) {
-                    // Очищаем поля ввода
-                    window.location.reload();
-                    document.getElementById("title").value = "";
-                    document.getElementById("description").value = "";
+                    // Успешно - сбрасываем форму
+                    titleInput.value = "";
+                    descriptionInput.value = "";
+                    initializeForm(); // Сбрасываем к дефолтным значениям
+                    titleInput.focus();
+
+                    // Показываем сообщение об успехе
+                    submitText.textContent = "Added!";
+                    submitIcon.classList.remove("hidden");
+                    submitSpinner.classList.add("hidden");
+
+                    setTimeout(() => {
+                        submitText.textContent = "Add Task";
+                        submitBtn.disabled = false;
+                        window.location.reload();
+                    }, 1500);
                 } else {
-                    alert("Error adding task");
-                    button.disabled = false;
+                    const error = await response.json();
+                    alert(error.detail || error.message || "Error adding task");
+                    submitBtn.disabled = false;
                     submitText.textContent = "Add Task";
                     submitIcon.classList.remove("hidden");
                     submitSpinner.classList.add("hidden");
@@ -352,7 +734,7 @@
             } catch (err) {
                 console.error(err);
                 alert("Network error");
-                button.disabled = false;
+                submitBtn.disabled = false;
                 submitText.textContent = "Add Task";
                 submitIcon.classList.remove("hidden");
                 submitSpinner.classList.add("hidden");
@@ -373,8 +755,30 @@
                 button.disabled = true;
                 li.style.opacity = "0.5";
                 try {
-                    await fetch(`/toggle/${id}`, { method: "POST" });
-                    window.location.reload();
+                    const response = await fetch(`/toggle/${id}`, {
+                        method: "POST",
+                    });
+
+                    console.log(
+                        `[POST /toggle/${id}] Status: ${response.status} ${response.statusText}`,
+                    );
+
+                    if (handleAuthError(response)) return;
+
+                    if (response.ok) {
+                        console.log(
+                            `[POST /toggle/${id}] Success - reloading page`,
+                        );
+                        window.location.reload();
+                    } else {
+                        console.error(
+                            `[POST /toggle/${id}] Error:`,
+                            response.status,
+                        );
+                        alert("Failed to update task");
+                        button.disabled = false;
+                        li.style.opacity = "1";
+                    }
                 } catch (err) {
                     console.error(err);
                     alert("Failed to update task");
@@ -456,9 +860,13 @@
                             }),
                         });
 
+                        console.log(
+                            `[POST /update/${id}] Status: ${response.status} ${response.statusText}`,
+                        );
                         const result = await response.json();
 
                         if (response.ok && result.status === "ok") {
+                            console.log(`[POST /update/${id}] Success`);
                             titleSpan.textContent = newTitle;
 
                             if (newDesc) {
@@ -484,6 +892,10 @@
                             editForm.remove();
                             li.classList.remove("editing");
                         } else {
+                            console.error(
+                                `[POST /update/${id}] Error:`,
+                                result,
+                            );
                             alert(result.message || "Error updating task");
                             saveBtn.disabled = false;
                             saveBtn.textContent = originalSaveText;
@@ -524,14 +936,42 @@
             confirmBtn.textContent = "Deleting...";
 
             try {
-                await fetch(`/delete/${id}`, { method: "POST" });
-                // Просто перезагружаем страницу
-                window.location.reload();
+                const response = await fetch(`/delete/${id}`, {
+                    method: "POST",
+                });
+
+                console.log(
+                    `[POST /delete/${id}] Status: ${response.status} ${response.statusText}`,
+                );
+
+                if (handleAuthError(response)) return;
+
+                if (response.ok) {
+                    console.log(
+                        `[POST /delete/${id}] Success - reloading page`,
+                    );
+                    todoToDelete.style.transform = "scale(0.95)";
+                    todoToDelete.style.opacity = "0";
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 200);
+                } else {
+                    console.error(
+                        `[POST /delete/${id}] Error:`,
+                        response.status,
+                    );
+                    alert("Failed to delete task");
+                    confirmBtn.disabled = false;
+                    confirmBtn.textContent = "Delete";
+                }
             } catch (err) {
-                console.error(err);
-                alert("Failed to delete task");
+                console.error(`[POST /delete/${id}] Network error:`, err);
+                alert("Network error. Failed to delete task");
                 confirmBtn.disabled = false;
                 confirmBtn.textContent = "Delete";
+            } finally {
+                deleteModal.classList.add("hidden");
+                todoToDelete = null;
             }
         });
 
@@ -561,28 +1001,289 @@
             const count = document.querySelectorAll(".todo-item").length;
             document.getElementById("task-count").textContent = count;
         }
+
+        // Telegram integration
+        async function loadTelegramStatus() {
+            console.log("Loading Telegram status...");
+            try {
+                const res = await fetch("/telegram/status");
+                if (!res.ok) {
+                    console.error(
+                        "Failed to load Telegram status:",
+                        res.status,
+                    );
+                    return;
+                }
+
+                const data = await res.json();
+                console.log("Telegram status data:", data);
+
+                const tgStatusText = document.getElementById("tg-status-text");
+                const tgActionBtn = document.getElementById("tg-action-btn");
+                const tgCodeBox = document.getElementById("tg-code-box");
+                const tgBotLink = document.getElementById("tg-bot-link");
+
+                if (!tgStatusText || !tgActionBtn) {
+                    console.error("Telegram elements not found");
+                    return;
+                }
+
+                if (data.connected) {
+                    tgStatusText.textContent = "Connected";
+                    tgStatusText.className = "text-xs text-emerald-400 mt-1";
+                    tgActionBtn.textContent = "Disconnect";
+                    tgActionBtn.classList.remove("hidden");
+                    tgActionBtn.onclick = unlinkTelegram;
+                    if (tgCodeBox) tgCodeBox.classList.add("hidden");
+                } else {
+                    tgStatusText.textContent = "Not connected";
+                    tgStatusText.className = "text-xs text-amber-400 mt-1";
+                    tgActionBtn.textContent = "Connect";
+                    tgActionBtn.classList.remove("hidden");
+                    tgActionBtn.onclick = linkTelegram;
+                    if (tgBotLink) tgBotLink.classList.add("hidden");
+                }
+            } catch (error) {
+                console.error("Error loading Telegram status:", error);
+                const tgStatusText = document.getElementById("tg-status-text");
+                if (tgStatusText) {
+                    tgStatusText.textContent = "Error checking status";
+                    tgStatusText.className = "text-xs text-red-400 mt-1";
+                }
+            }
+        }
+
+        async function linkTelegram() {
+            const tgActionBtn = document.getElementById("tg-action-btn");
+            const tgCodeBox = document.getElementById("tg-code-box");
+            const tgCode = document.getElementById("tg-code");
+            const tgBotLink = document.getElementById("tg-bot-link");
+
+            if (!tgActionBtn) return;
+
+            tgActionBtn.disabled = true;
+
+            try {
+                const res = await fetch("/telegram/link", { method: "POST" });
+                const data = await res.json();
+
+                if (tgCode) tgCode.textContent = `/start ${data.code}`;
+                if (tgCodeBox) tgCodeBox.classList.remove("hidden");
+
+                if (data.bot_url && tgBotLink) {
+                    tgBotLink.href = data.bot_url;
+                    tgBotLink.classList.remove("hidden");
+                }
+
+                tgActionBtn.disabled = false;
+            } catch (error) {
+                console.error("Error linking Telegram:", error);
+                tgActionBtn.disabled = false;
+            }
+        }
+
+        async function unlinkTelegram() {
+            const tgActionBtn = document.getElementById("tg-action-btn");
+            const tgCodeBox = document.getElementById("tg-code-box");
+            const tgBotLink = document.getElementById("tg-bot-link");
+
+            if (!tgActionBtn) return;
+
+            tgActionBtn.disabled = true;
+
+            try {
+                await fetch("/telegram/unlink", { method: "POST" });
+
+                if (tgCodeBox) tgCodeBox.classList.add("hidden");
+                tgActionBtn.disabled = false;
+
+                // Перезагружаем статус
+                loadTelegramStatus();
+
+                if (tgBotLink) tgBotLink.classList.add("hidden");
+            } catch (error) {
+                console.error("Error unlinking Telegram:", error);
+                tgActionBtn.disabled = false;
+            }
+        }
+
+        // Инициализируем Telegram статус
+        loadTelegramStatus();
+
+        // ==================== КОНВЕРТАЦИЯ ВРЕМЕНИ В ЛОКАЛЬНУЮ ЗОНУ ====================
+        // С бэкенда приходят даты в UTC с timezone (например "2026-01-24 21:30:00+03")
+        // JavaScript автоматически конвертирует их в локальное время браузера
+        function updateDueTimers() {
+            // Обновляем статичное отображение времени дедлайна
+            document.querySelectorAll(".deadline-time").forEach((el) => {
+                const dateString = el.dataset.deadline;
+                const dueDate = new Date(dateString);
+
+                // Форматируем дату в локальное время пользователя
+                const options = {
+                    month: "short",
+                    day: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: false,
+                };
+                el.textContent = dueDate.toLocaleString("en-US", options);
+            });
+
+            // Обновляем отображение времени создания задачи
+            document.querySelectorAll(".created-time").forEach((el) => {
+                const dateString = el.dataset.created;
+                const createdDate = new Date(dateString);
+
+                // Форматируем дату в локальное время пользователя
+                const options = {
+                    month: "short",
+                    day: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: false,
+                };
+                el.textContent = createdDate.toLocaleString("en-US", options);
+            });
+
+            // Обновляем таймеры обратного отсчета
+            document.querySelectorAll("[data-due]").forEach((el) => {
+                // Дата с бэка в формате ISO (с timezone)
+                const dateString = el.dataset.due;
+
+                // Создаем Date из строки - JS автоматически конвертирует в локальное время браузера
+                const dueAtLocal = new Date(dateString);
+
+                const now = new Date();
+                const diff = dueAtLocal - now;
+
+                if (diff <= 0) {
+                    el.innerHTML = `
+                        <svg class="w-4 h-4 inline-block align-middle mr-1 text-red-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="align-middle">Overdue!</span>
+                    `;
+                    el.classList.add("text-red-400");
+                    el.classList.remove("text-amber-400", "text-green-400");
+                } else if (diff < 3600000) {
+                    const minutes = Math.floor(diff / 1000 / 60);
+                    const seconds = Math.floor((diff / 1000) % 60);
+                    el.innerHTML = `
+                        <svg class="w-4 h-4 inline-block align-middle mr-1 text-red-400 animate-pulse" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="align-middle">${minutes}m ${seconds}s left</span>
+                    `;
+                    el.classList.add("text-red-400");
+                    el.classList.remove("text-amber-400", "text-green-400");
+                } else if (diff < 86400000) {
+                    const hours = Math.floor(diff / 1000 / 60 / 60);
+                    const minutes = Math.floor((diff / 1000 / 60) % 60);
+                    el.innerHTML = `
+                        <svg class="w-4 h-4 inline-block align-middle mr-1 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="align-middle">${hours}h ${minutes}m left</span>
+                    `;
+                    el.classList.add("text-amber-400");
+                    el.classList.remove("text-red-400", "text-green-400");
+                } else {
+                    const days = Math.floor(diff / 1000 / 60 / 60 / 24);
+                    const hours = Math.floor((diff / 1000 / 60 / 60) % 24);
+                    el.innerHTML = `
+                        <svg class="w-4 h-4 inline-block align-middle mr-1 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="align-middle">${days}d ${hours}h left</span>
+                    `;
+                    el.classList.add("text-green-400");
+                    el.classList.remove("text-red-400", "text-amber-400");
+                }
+            });
+        }
+
+        // обновляем каждую секунду
+        setInterval(updateDueTimers, 1000);
+        updateDueTimers();
+
+        // Вызываем updateTaskCount после загрузки
+        updateTaskCount();
     });
 </script>
 
 <style>
-    .todo-item {
-        animation: slideIn 0.2s ease-out;
+    /* Исправляем мигание обводки для notify_at */
+    #notify_at {
+        transition:
+            border-color 0.2s ease,
+            opacity 0.2s ease;
     }
 
-    @keyframes slideIn {
-        from {
-            opacity: 0;
-            transform: translateY(4px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    /* Убираем конфликтующие стили */
+    #notify_at:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: none; /* Отключаем взаимодействие */
     }
 
-    .todo-item.editing {
-        border-color: rgba(139, 92, 246, 0.3);
-        background: rgba(24, 24, 27, 0.5);
+    #notify_at:not(:disabled) {
+        opacity: 1;
+        cursor: text;
+    }
+
+    /* Гарантируем, что фокус работает правильно */
+    #notify_at:focus:not(:disabled) {
+        border-color: rgba(139, 92, 246, 0.5) !important;
+        box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.2) !important;
+        outline: none !important;
+    }
+
+    /* Выравнивание чекбокса и текста */
+    #enable-notify {
+        vertical-align: middle;
+        margin-top: -1px;
+    }
+
+    .checkbox-container label {
+        display: inline-flex;
+        align-items: center;
+        height: 24px;
+    }
+
+    /* Стили для активного/неактивного состояния */
+    #notify_at {
+        transition: all 0.2s ease;
+    }
+
+    /* Активное состояние */
+    #notify_at:not(:disabled) {
+        opacity: 1;
+        cursor: text;
+        background-color: rgba(9, 9, 11, 0.5); /* bg-zinc-950/50 */
+    }
+
+    /* Неактивное состояние */
+    #notify_at:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        background-color: rgba(
+            9,
+            9,
+            11,
+            0.3
+        ); /* Более темный фон для неактивного */
+    }
+
+    /* Для выравнивания высоты блоков */
+    .space-y-2 > * + * {
+        margin-top: 0.5rem;
+    }
+
+    /* Убираем любые скрывающие стили */
+    #notify_at {
+        display: block !important;
+        visibility: visible !important;
     }
 </style>
 
