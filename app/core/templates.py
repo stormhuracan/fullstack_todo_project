@@ -6,16 +6,12 @@ from fastapi.templating import Jinja2Templates
 def to_iso_with_tz(dt):
     """
     Конвертирует datetime в ISO формат с timezone информацией.
-    Если datetime naive (без timezone), предполагаем что это UTC.
+    Теперь datetime объекты приходят с timezone info из БД.
     """
     if dt is None:
         return ""
 
-    # Если datetime naive (без timezone info), добавляем UTC
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
-
-    # Возвращаем ISO формат с timezone
+    # Возвращаем ISO формат (timezone info уже есть в datetime)
     return dt.isoformat()
 
 

@@ -39,7 +39,7 @@
                     />
                 </div>
 
-                <!-- Deadline - УБРАТЬ mb-1 из лейбла -->
+                <!-- Deadline -->
                 <div class="space-y-2">
                     <label
                         for="due_at"
@@ -63,8 +63,6 @@
 
                 <!-- Notifications -->
                 <div class="space-y-2">
-                    <!-- Чекбокс и текст - УБРАТЬ pt-1, добавить h-6 для фиксированной высоты -->
-                    <!-- Чекбокс - УБРАТЬ checked -->
                     <div class="flex items-center gap-2 h-6">
                         <input
                             type="checkbox"
@@ -79,7 +77,6 @@
                             Enable notification
                         </label>
                     </div>
-                    <!-- Input field - добавить атрибут для инициализации -->
                     <input
                         type="datetime-local"
                         id="notify_at"
@@ -100,47 +97,95 @@
                 </p>
             </div>
 
-            <button
-                type="submit"
-                id="submit-btn"
-                class="w-full md:w-auto px-6 py-2.5 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white text-sm font-medium rounded-lg transition-all duration-200 flex items-center justify-center gap-2 accent-glow"
+            <div class="flex gap-2 w-full md:w-auto">
+                <button
+                    type="submit"
+                    id="submit-btn"
+                    class="flex-1 md:flex-initial px-6 py-2.5 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white text-sm font-medium rounded-lg transition-all duration-200 flex items-center justify-center gap-2 accent-glow"
+                >
+                    <span id="submit-text">Add Task</span>
+                    <svg
+                        id="submit-spinner"
+                        class="hidden w-4 h-4 animate-spin"
+                        viewBox="0 0 24 24"
+                    >
+                        <circle
+                            class="opacity-25"
+                            cx="12"
+                            cy="12"
+                            r="10"
+                            stroke="currentColor"
+                            stroke-width="4"
+                            fill="none"
+                        />
+                        <path
+                            class="opacity-75"
+                            fill="currentColor"
+                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                        />
+                    </svg>
+                </button>
+                <button
+                    type="button"
+                    id="cancel-edit-btn"
+                    class="hidden px-6 py-2.5 bg-zinc-700 hover:bg-zinc-600 text-white text-sm font-medium rounded-lg transition-all duration-200"
+                >
+                    Cancel
+                </button>
+            </div>
+
+            <!-- Success Message - будет показано после успешного добавления -->
+            <div
+                id="success-message"
+                class="hidden bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-4"
             >
-                <svg
-                    id="submit-icon"
-                    class="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    stroke-width="2"
-                >
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M12 4v16m8-8H4"
-                    ></path>
-                </svg>
-                <span id="submit-text">Add Task</span>
-                <svg
-                    id="submit-spinner"
-                    class="hidden w-4 h-4 animate-spin"
-                    viewBox="0 0 24 24"
-                >
-                    <circle
-                        class="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        stroke-width="4"
-                        fill="none"
-                    />
-                    <path
-                        class="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    />
-                </svg>
-            </button>
+                <div class="flex items-start gap-3">
+                    <div
+                        class="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center animate-bounce-once"
+                    >
+                        <svg
+                            class="w-4 h-4 text-white"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            stroke-width="3"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M5 13l4 4L19 7"
+                            ></path>
+                        </svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-emerald-400">
+                            Task added successfully!
+                        </p>
+                        <p class="text-xs text-emerald-300/70 mt-1">
+                            Your task has been added to the list below.
+                        </p>
+                        <!-- Место для вставки новой задачи -->
+                        <div
+                            id="task-insert-location"
+                            class="mt-3 p-3 bg-emerald-500/5 border border-emerald-500/10 rounded-lg"
+                        >
+                            <div class="flex items-center gap-2">
+                                <div
+                                    class="w-4 h-4 animate-pulse rounded-full bg-emerald-500/20"
+                                ></div>
+                                <div class="space-y-2 flex-1">
+                                    <div
+                                        class="h-2 w-3/4 rounded-full bg-emerald-500/10 animate-pulse"
+                                    ></div>
+                                    <div
+                                        class="h-2 w-1/2 rounded-full bg-emerald-500/5 animate-pulse"
+                                    ></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </form>
     </div>
 
@@ -214,141 +259,327 @@
     </div>
 
     <!-- Tasks List -->
-    <ul id="todo-list" class="space-y-3">
-        {% for todo in todos %}
-        <li
-            data-id="{{ todo.id }}"
-            class="todo-item group bg-zinc-900/30 border border-zinc-800/50 rounded-lg p-4 hover:border-zinc-700/50 hover:bg-zinc-900/50 transition-all {% if todo.completed %}opacity-60{% endif %}"
-        >
-            <!-- Deadline Section - ПОДНЯТЫЙ ВВЕРХ -->
-            {% if todo.due_at %}
-            <div class="deadline-info flex items-center gap-2 mb-2">
-                <!-- Добавил mb-2 для отступа -->
-                <span class="text-xs text-zinc-500">
-                    Deadline:
+    <div class="space-y-6">
+        <!-- Active Tasks -->
+        <ul id="active-todo-list" class="space-y-3">
+            {% for todo in todos if not todo.completed %}
+            <li
+                data-id="{{ todo.id }}"
+                data-completed="false"
+                data-created="{{ todo.created_at | to_iso_with_tz }}"
+                {%
+                if
+                todo.notify_at
+                %}data-notify-at="{{ todo.notify_at | to_iso_with_tz }}"
+                {%
+                endif
+                %}
+                class="todo-item group bg-zinc-900/30 border border-zinc-800/50 rounded-lg p-4 hover:border-zinc-700/50 hover:bg-zinc-900/50 transition-all"
+            >
+                {% if todo.due_at %}
+                <div class="deadline-info flex items-center gap-2 mb-2">
+                    <span class="text-xs text-zinc-500">
+                        Deadline:
+                        <span
+                            class="deadline-time"
+                            data-deadline="{{ todo.due_at | to_iso_with_tz }}"
+                        ></span>
+                    </span>
                     <span
-                        class="deadline-time"
-                        data-deadline="{{ todo.due_at | to_iso_with_tz }}"
+                        class="text-xs text-amber-400 ml-2"
+                        data-due="{{ todo.due_at | to_iso_with_tz }}"
                     ></span>
-                </span>
-                <span
-                    class="text-xs text-amber-400 ml-2"
-                    data-due="{{ todo.due_at | to_iso_with_tz }}"
-                ></span>
-            </div>
-            {% endif %}
+                </div>
+                {% endif %}
 
-            <div class="flex items-start gap-4">
-                <!-- Checkbox -->
-                <button class="toggle-btn flex-shrink-0 mt-0.5">
-                    <div
-                        class="w-5 h-5 rounded border {% if todo.completed %}bg-violet-500 border-violet-500{% else %}border-zinc-700 hover:border-violet-500/50{% endif %} flex items-center justify-center transition-all"
-                    >
-                        {% if todo.completed %}
-                        <svg
-                            class="w-3 h-3 text-white"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                            stroke-width="3"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M5 13l4 4L19 7"
-                            ></path>
-                        </svg>
-                        {% endif %}
-                    </div>
-                </button>
-
-                <!-- Content -->
-                <div class="flex-1 min-w-0">
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="flex-1 min-w-0">
-                            <h3
-                                class="todo-title text-sm font-medium text-zinc-100 {% if todo.completed %}line-through text-zinc-500{% endif %} break-words"
-                            >
-                                {{ todo.title }}
-                            </h3>
-                            {% if todo.description %}
-                            <p
-                                class="todo-description text-xs text-zinc-400 mt-1.5 break-words {% if todo.completed %}line-through text-zinc-600{% endif %}"
-                            >
-                                {{ todo.description }}
-                            </p>
-                            {% endif %}
-                            <div class="flex items-center gap-2 mt-2">
-                                {% if todo.created_at %}
-                                <span class="text-xs text-zinc-500">
-                                    <span
-                                        class="created-time"
-                                        data-created="{{ todo.created_at | to_iso_with_tz }}"
-                                    ></span>
-                                </span>
-                                {% endif %} {% if todo.completed %}
-                                <span
-                                    class="px-2 py-0.5 text-xs rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                                    >Done</span
-                                >
-                                {% else %}
-                                <span
-                                    class="px-2 py-0.5 text-xs rounded bg-amber-500/10 text-amber-400 border border-amber-500/20"
-                                    >Todo</span
-                                >
-                                {% endif %}
-                            </div>
-                        </div>
-
-                        <!-- Action Buttons -->
+                <div class="flex items-start gap-4">
+                    <!-- Checkbox -->
+                    <button class="toggle-btn flex-shrink-0 mt-0.5">
                         <div
-                            class="action-buttons flex gap-1 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                            class="w-5 h-5 rounded border {% if todo.completed %}bg-violet-500 border-violet-500{% else %}border-zinc-700 hover:border-violet-500/50{% endif %} flex items-center justify-center transition-all"
                         >
-                            <button
-                                class="edit-btn p-1.5 text-zinc-500 hover:text-violet-400 hover:bg-violet-500/10 rounded transition-all"
-                                title="Edit"
+                            {% if todo.completed %}
+                            <svg
+                                class="w-3 h-3 text-white"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                stroke-width="3"
                             >
-                                <svg
-                                    class="w-4 h-4"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                    stroke-width="2"
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M5 13l4 4L19 7"
+                                ></path>
+                            </svg>
+                            {% endif %}
+                        </div>
+                    </button>
+
+                    <!-- Content -->
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex-1 min-w-0">
+                                <h3
+                                    class="todo-title text-sm font-medium text-zinc-100 {% if todo.completed %}line-through text-zinc-500{% endif %} break-words"
                                 >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                                    ></path>
-                                </svg>
-                            </button>
-                            <button
-                                class="delete-btn p-1.5 text-zinc-500 hover:text-red-400 hover:bg-red-500/10 rounded transition-all"
-                                title="Delete"
+                                    {{ todo.title }}
+                                </h3>
+                                {% if todo.description %}
+                                <p
+                                    class="todo-description text-xs text-zinc-400 mt-1.5 break-words {% if todo.completed %}line-through text-zinc-600{% endif %}"
+                                >
+                                    {{ todo.description }}
+                                </p>
+                                {% endif %}
+                                <div class="flex items-center gap-2 mt-2">
+                                    {% if todo.created_at %}
+                                    <span class="text-xs text-zinc-500">
+                                        <span
+                                            class="created-time"
+                                            data-created="{{ todo.created_at | to_iso_with_tz }}"
+                                        ></span>
+                                    </span>
+                                    {% endif %} {% if todo.completed %}
+                                    <span
+                                        class="px-2 py-0.5 text-xs rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                                        >Done</span
+                                    >
+                                    {% else %}
+                                    <span
+                                        class="px-2 py-0.5 text-xs rounded bg-amber-500/10 text-amber-400 border border-amber-500/20"
+                                        >Todo</span
+                                    >
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div
+                                class="action-buttons flex gap-1 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
                             >
-                                <svg
-                                    class="w-4 h-4"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                    stroke-width="2"
+                                <button
+                                    class="edit-btn p-1.5 text-zinc-500 hover:text-violet-400 hover:bg-violet-500/10 rounded transition-all"
+                                    title="Edit"
                                 >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                                    ></path>
-                                </svg>
-                            </button>
+                                    <svg
+                                        class="w-4 h-4"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="2"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                                        ></path>
+                                    </svg>
+                                </button>
+                                <button
+                                    class="delete-btn p-1.5 text-zinc-500 hover:text-red-400 hover:bg-red-500/10 rounded transition-all"
+                                    title="Delete"
+                                >
+                                    <svg
+                                        class="w-4 h-4"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="2"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                                        ></path>
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <!-- Закрывающий тег для flex items-start gap-4 -->
-        </li>
-        {% endfor %}
+            </li>
+            {% endfor %}
+        </ul>
 
-        <!-- Empty State -->
+        <!-- Completed Tasks Section -->
+        <div
+            id="completed-section"
+            class="{% if not todos|selectattr('completed')|list %}hidden{% endif %}"
+        >
+            <button
+                id="toggle-completed"
+                class="w-full flex items-center justify-between p-3 bg-zinc-900/20 border border-zinc-800/30 rounded-lg hover:bg-zinc-900/30 hover:border-zinc-700/50 transition-all group"
+            >
+                <div class="flex items-center gap-2">
+                    <svg
+                        class="w-4 h-4 text-emerald-400 transition-transform duration-200"
+                        id="completed-chevron"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        stroke-width="2"
+                        style="transform: rotate(-90deg)"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M19 9l-7 7-7-7"
+                        ></path>
+                    </svg>
+                    <span class="text-sm font-medium text-zinc-400">
+                        Completed
+                        <span id="completed-count" class="text-emerald-400">
+                            ({{ todos|selectattr('completed')|list|length }})
+                        </span>
+                    </span>
+                </div>
+                <span class="text-xs text-zinc-500">Click to toggle</span>
+            </button>
+
+            <div id="completed-todo-list-wrapper" class="mt-3 space-y-3 hidden">
+                <ul id="completed-todo-list" class="space-y-3">
+                    {% for todo in todos if todo.completed %}
+                    <li
+                        data-id="{{ todo.id }}"
+                        data-completed="true"
+                        data-created="{{ todo.created_at | to_iso_with_tz }}"
+                        {%
+                        if
+                        todo.notify_at
+                        %}data-notify-at="{{ todo.notify_at | to_iso_with_tz }}"
+                        {%
+                        endif
+                        %}
+                        class="todo-item group bg-zinc-900/30 border border-zinc-800/50 rounded-lg p-4 hover:border-zinc-700/50 hover:bg-zinc-900/50 transition-all"
+                    >
+                        {% if todo.due_at %}
+                        <div class="deadline-info flex items-center gap-2 mb-2">
+                            <span class="text-xs text-zinc-500">
+                                Deadline:
+                                <span
+                                    class="deadline-time"
+                                    data-deadline="{{ todo.due_at | to_iso_with_tz }}"
+                                ></span>
+                            </span>
+                            <span
+                                class="text-xs text-amber-400 ml-2"
+                                data-due="{{ todo.due_at | to_iso_with_tz }}"
+                            ></span>
+                        </div>
+                        {% endif %}
+
+                        <div class="flex items-start gap-4">
+                            <!-- Checkbox -->
+                            <button class="toggle-btn flex-shrink-0 mt-0.5">
+                                <div
+                                    class="w-5 h-5 rounded border bg-violet-500 border-violet-500 flex items-center justify-center transition-all"
+                                >
+                                    <svg
+                                        class="w-3 h-3 text-white"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="3"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M5 13l4 4L19 7"
+                                        ></path>
+                                    </svg>
+                                </div>
+                            </button>
+
+                            <!-- Content -->
+                            <div class="flex-1 min-w-0">
+                                <div
+                                    class="flex items-start justify-between gap-3"
+                                >
+                                    <div class="flex-1 min-w-0">
+                                        <h3
+                                            class="todo-title text-sm font-medium text-zinc-100 line-through text-zinc-500 break-words"
+                                        >
+                                            {{ todo.title }}
+                                        </h3>
+                                        {% if todo.description %}
+                                        <p
+                                            class="todo-description text-xs text-zinc-400 mt-1.5 break-words line-through text-zinc-600"
+                                        >
+                                            {{ todo.description }}
+                                        </p>
+                                        {% endif %}
+                                        <div
+                                            class="flex items-center gap-2 mt-2"
+                                        >
+                                            {% if todo.created_at %}
+                                            <span class="text-xs text-zinc-500">
+                                                <span
+                                                    class="created-time"
+                                                    data-created="{{ todo.created_at | to_iso_with_tz }}"
+                                                ></span>
+                                            </span>
+                                            {% endif %}
+                                            <span
+                                                class="px-2 py-0.5 text-xs rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                                                >Done</span
+                                            >
+                                        </div>
+                                    </div>
+
+                                    <!-- Action Buttons -->
+                                    <div
+                                        class="action-buttons flex gap-1 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                                    >
+                                        <button
+                                            class="edit-btn p-1.5 text-zinc-500 hover:text-violet-400 hover:bg-violet-500/10 rounded transition-all"
+                                            title="Edit"
+                                        >
+                                            <svg
+                                                class="w-4 h-4"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                viewBox="0 0 24 24"
+                                                stroke-width="2"
+                                            >
+                                                <path
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                                                ></path>
+                                            </svg>
+                                        </button>
+                                        <button
+                                            class="delete-btn p-1.5 text-zinc-500 hover:text-red-400 hover:bg-red-500/10 rounded transition-all"
+                                            title="Delete"
+                                        >
+                                            <svg
+                                                class="w-4 h-4"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                viewBox="0 0 24 24"
+                                                stroke-width="2"
+                                            >
+                                                <path
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                                                ></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="{% if todos %}hidden{% endif %}">
         {% if not todos %}
         <div class="text-center py-16">
             <div
@@ -376,915 +607,1669 @@
             </p>
         </div>
         {% endif %}
-    </ul>
-</div>
+    </div>
 
-<!-- Delete Modal -->
-<div
-    id="delete-modal"
-    class="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center hidden z-50 p-4"
->
+    <!-- Delete Modal -->
     <div
-        class="bg-zinc-900 border border-zinc-800 rounded-xl max-w-md w-full p-6"
+        id="delete-modal"
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center hidden z-50 p-4"
     >
         <div
-            class="w-12 h-12 mx-auto mb-4 rounded-full bg-red-500/10 flex items-center justify-center"
+            class="bg-zinc-900 border border-zinc-800 rounded-xl max-w-md w-full p-6"
         >
-            <svg
-                class="w-6 h-6 text-red-500"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                stroke-width="2"
+            <div
+                class="w-12 h-12 mx-auto mb-4 rounded-full bg-red-500/10 flex items-center justify-center"
             >
-                <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-1.962-1.333-2.732 0L3.732 16c-.77 1.333.192 3 1.732 3z"
-                ></path>
-            </svg>
-        </div>
-        <h3 class="text-lg font-semibold text-white text-center mb-2">
-            Delete Task
-        </h3>
-        <p class="text-sm text-zinc-400 text-center mb-6">
-            This action cannot be undone. Are you sure?
-        </p>
-        <div class="flex gap-3">
-            <button
-                id="cancel-delete"
-                class="flex-1 px-4 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-medium rounded-lg transition-colors"
-            >
-                Cancel
-            </button>
-            <button
-                id="confirm-delete"
-                class="flex-1 px-4 py-2.5 bg-red-500 hover:bg-red-600 text-white text-sm font-medium rounded-lg transition-colors"
-            >
-                Delete
-            </button>
+                <svg
+                    class="w-6 h-6 text-red-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    stroke-width="2"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-1.962-1.333-2.732 0L3.732 16c-.77 1.333.192 3 1.732 3z"
+                    ></path>
+                </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white text-center mb-2">
+                Delete Task
+            </h3>
+            <p class="text-sm text-zinc-400 text-center mb-6">
+                This action cannot be undone. Are you sure?
+            </p>
+            <div class="flex gap-3">
+                <button
+                    id="cancel-delete"
+                    class="flex-1 px-4 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-medium rounded-lg transition-colors"
+                >
+                    Cancel
+                </button>
+                <button
+                    id="confirm-delete"
+                    class="flex-1 px-4 py-2.5 bg-red-500 hover:bg-red-600 text-white text-sm font-medium rounded-lg transition-colors"
+                >
+                    Delete
+                </button>
+            </div>
         </div>
     </div>
-</div>
 
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const form = document.getElementById("todo-form");
-        const dueAtInput = document.getElementById("due_at");
-        const notifyAtInput = document.getElementById("notify_at");
-        const enableNotifyCheckbox = document.getElementById("enable-notify");
-        const titleInput = document.getElementById("title");
-        const descriptionInput = document.getElementById("description");
-        const list = document.getElementById("todo-list");
-        const deleteModal = document.getElementById("delete-modal");
-        const confirmBtn = document.getElementById("confirm-delete");
-        const cancelBtn = document.getElementById("cancel-delete");
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("todo-form");
+            const dueAtInput = document.getElementById("due_at");
+            const notifyAtInput = document.getElementById("notify_at");
+            const enableNotifyCheckbox =
+                document.getElementById("enable-notify");
+            const titleInput = document.getElementById("title");
+            const descriptionInput = document.getElementById("description");
+            const list = document.getElementById("todo-list");
+            const deleteModal = document.getElementById("delete-modal");
+            const confirmBtn = document.getElementById("confirm-delete");
+            const cancelBtn = document.getElementById("cancel-delete");
 
-        let todoToDelete = null;
+            let todoToDelete = null;
+            const userTimezone =
+                Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-        // ==================== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ====================
+            // ==================== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ====================
 
-        function handleAuthError(response) {
-            if (response.status === 401) {
-                alert("Session expired. Please login again.");
-                window.location.href = "/login";
-                return true;
+            function handleAuthError(response) {
+                if (response.status === 401) {
+                    alert("Session expired. Please login again.");
+                    window.location.href = "/login";
+                    return true;
+                }
+                return false;
             }
-            return false;
-        }
 
-        // ==================== ИНИЦИАЛИЗАЦИЯ ====================
+            // Функция для форматирования даты в формат datetime-local
+            function formatDateForDateTimeLocal(date) {
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, "0");
+                const day = String(date.getDate()).padStart(2, "0");
+                const hours = String(date.getHours()).padStart(2, "0");
+                const minutes = String(date.getMinutes()).padStart(2, "0");
 
-        // 1. Инициализация timezone
-        const userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-        const tzBadge = document.getElementById("user-tz-display");
-        if (tzBadge) {
-            tzBadge.textContent = userTimezone;
-        }
-
-        // 2. Установка дефолтных значений для due_at
-        function setDefaultDueAt() {
-            const now = new Date();
-            const fiveMinutesLater = new Date(now.getTime() + 5 * 60 * 1000);
-            const dueYear = fiveMinutesLater.getFullYear();
-            const dueMonth = String(fiveMinutesLater.getMonth() + 1).padStart(
-                2,
-                "0",
-            );
-            const dueDay = String(fiveMinutesLater.getDate()).padStart(2, "0");
-            const dueHours = String(fiveMinutesLater.getHours()).padStart(
-                2,
-                "0",
-            );
-            const dueMinutes = String(fiveMinutesLater.getMinutes()).padStart(
-                2,
-                "0",
-            );
-
-            if (dueAtInput) {
-                dueAtInput.value = `${dueYear}-${dueMonth}-${dueDay}T${dueHours}:${dueMinutes}`;
+                return `${year}-${month}-${day}T${hours}:${minutes}`;
             }
-        }
 
-        // 3. Установка значения для notify_at
-        function updateNotifyAtValue() {
-            if (!dueAtInput || !notifyAtInput) return;
-
-            if (enableNotifyCheckbox.checked && dueAtInput.value) {
-                const deadlineDate = new Date(dueAtInput.value);
-                const notifyDate = new Date(
-                    deadlineDate.getTime() - 30 * 60 * 1000,
+            // Исправленная функция сортировки
+            // Исправленная функция сортировки
+            function sortTaskList() {
+                // Сортируем активные задачи
+                const activeList = document.getElementById("active-todo-list");
+                const activeItems = Array.from(
+                    activeList.querySelectorAll(".todo-item"),
                 );
 
-                if (notifyDate > new Date()) {
-                    const notifyYear = notifyDate.getFullYear();
-                    const notifyMonth = String(
-                        notifyDate.getMonth() + 1,
-                    ).padStart(2, "0");
-                    const notifyDay = String(notifyDate.getDate()).padStart(
-                        2,
-                        "0",
-                    );
-                    const notifyHours = String(notifyDate.getHours()).padStart(
-                        2,
-                        "0",
-                    );
-                    const notifyMinutes = String(
-                        notifyDate.getMinutes(),
-                    ).padStart(2, "0");
-
-                    notifyAtInput.value = `${notifyYear}-${notifyMonth}-${notifyDay}T${notifyHours}:${notifyMinutes}`;
-                } else {
-                    notifyAtInput.value = "";
+                if (activeItems.length > 0) {
+                    sortItems(activeItems, activeList);
                 }
-            } else {
-                notifyAtInput.value = "";
-            }
-        }
 
-        // 4. Управление активностью поля notify_at
-        function toggleNotifyAtField() {
-            if (enableNotifyCheckbox.checked) {
-                // Чекбокс ВКЛЮЧЕН: активируем поле
-                notifyAtInput.disabled = false;
-                notifyAtInput.classList.remove(
-                    "opacity-50",
-                    "cursor-not-allowed",
+                // Сортируем завершенные задачи
+                const completedList = document.getElementById(
+                    "completed-todo-list",
+                );
+                const completedItems = Array.from(
+                    completedList.querySelectorAll(".todo-item"),
                 );
 
-                // ВАЖНО: Сразу вызываем автозаполнение при включении
-                autoSetNotifyTime();
-            } else {
-                // Чекбокс ВЫКЛЮЧЕН: деактивируем поле
-                notifyAtInput.disabled = true;
-                notifyAtInput.classList.add("opacity-50", "cursor-not-allowed");
-                notifyAtInput.value = "";
-            }
-        }
-
-        enableNotifyCheckbox.addEventListener("click", function (e) {
-            setTimeout(() => {
-                if (this.checked) {
-                    autoSetNotifyTime();
+                if (completedItems.length > 0) {
+                    sortItems(completedItems, completedList);
                 }
-            }, 10);
-        });
-
-        // 5. Автоматическая установка времени уведомления
-        function autoSetNotifyTime() {
-            if (!dueAtInput || !notifyAtInput) return;
-
-            // Проверяем, установлен ли дедлайн
-            if (dueAtInput.value) {
-                const deadlineDate = new Date(dueAtInput.value);
-                const notifyDate = new Date(
-                    deadlineDate.getTime() - 30 * 60 * 1000,
-                ); // 30 минут до
-
-                // Проверяем, что время уведомления в будущем
-                const now = new Date();
-                if (notifyDate > now) {
-                    const notifyYear = notifyDate.getFullYear();
-                    const notifyMonth = String(
-                        notifyDate.getMonth() + 1,
-                    ).padStart(2, "0");
-                    const notifyDay = String(notifyDate.getDate()).padStart(
-                        2,
-                        "0",
-                    );
-                    const notifyHours = String(notifyDate.getHours()).padStart(
-                        2,
-                        "0",
-                    );
-                    const notifyMinutes = String(
-                        notifyDate.getMinutes(),
-                    ).padStart(2, "0");
-
-                    notifyAtInput.value = `${notifyYear}-${notifyMonth}-${notifyDay}T${notifyHours}:${notifyMinutes}`;
-                } else {
-                    // Если уведомление было бы в прошлом, оставляем пустым
-                    notifyAtInput.value = "";
-                }
-            } else {
-                // Если дедлайн не установлен, оставляем пустым
-                notifyAtInput.value = "";
-            }
-        }
-
-        // 5. Инициализация формы
-        function initializeForm() {
-            // Устанавливаем due_at
-            setDefaultDueAt();
-
-            // Чекбокс ВЫКЛЮЧЕН по умолчанию
-            enableNotifyCheckbox.checked = false;
-
-            // Настраиваем состояние поля notify_at
-            toggleNotifyAtField();
-
-            // ПОКАЗЫВАЕМ поле после инициализации
-            setTimeout(() => {
-                notifyAtInput.style.display = "block";
-            }, 10);
-        }
-
-        // СРАЗУ вызываем инициализацию
-        initializeForm();
-
-        // ==================== СОБЫТИЯ ====================
-
-        // Изменение due_at
-        if (dueAtInput) {
-            dueAtInput.addEventListener("change", () => {
-                // Если чекбокс включен И дедлайн изменился, обновляем notify_at
-                if (enableNotifyCheckbox.checked && dueAtInput.value) {
-                    autoSetNotifyTime();
-                }
-            });
-        }
-
-        // Изменение чекбокса
-        if (enableNotifyCheckbox) {
-            enableNotifyCheckbox.addEventListener(
-                "change",
-                toggleNotifyAtField,
-            );
-        }
-
-        // Submit формы
-        form.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const dueAtValue = dueAtInput.value;
-            const deadlineDate = new Date(dueAtValue);
-            const title = titleInput.value.trim();
-            const description = descriptionInput.value.trim();
-            const notifyAtValue = enableNotifyCheckbox.checked
-                ? notifyAtInput.value
-                : null;
-
-            if (!title) {
-                titleInput.focus();
-                return;
             }
 
-            // Валидация дат
-            if (dueAtValue) {
-                const deadlineDate = new Date(dueAtValue);
-                const now = new Date();
+            function sortItems(items, list) {
+                if (items.length === 0) return;
 
-                if (deadlineDate <= now) {
-                    alert("Please select a future date and time for deadline");
-                    dueAtInput.focus();
-                    return;
-                }
+                items.sort((a, b) => {
+                    const aCompleted = a.dataset.completed === "true";
+                    const bCompleted = b.dataset.completed === "true";
 
-                if (notifyAtValue) {
-                    const notifyDate = new Date(notifyAtValue);
-
-                    if (notifyDate <= now) {
-                        alert("Notification time must be in the future");
-                        notifyAtInput.focus();
-                        return;
+                    // 1. Невыполненные ВЫШЕ выполненных
+                    if (aCompleted !== bCompleted) {
+                        return aCompleted ? 1 : -1; // aCompleted = true? тогда a идет после b
                     }
 
-                    if (notifyDate >= deadlineDate) {
-                        alert("Notification time must be before the deadline");
-                        notifyAtInput.focus();
-                        return;
+                    // 2. Для обоих (выполненных или невыполненных) сортируем по дедлайну
+                    const aDueEl = a.querySelector("[data-due]");
+                    const bDueEl = b.querySelector("[data-due]");
+
+                    // Если у обоих есть дедлайн
+                    if (aDueEl && bDueEl) {
+                        const aDueDate = new Date(aDueEl.dataset.due);
+                        const bDueDate = new Date(bDueEl.dataset.due);
+                        // Ближайший дедлайн ВЫШЕ (меньшая дата = выше)
+                        return aDueDate - bDueDate;
                     }
-                }
-            }
 
-            // Подготавливаем данные
-            const data = {
-                title,
-                description: description || null,
-                due_at: deadlineDate.toISOString(), // Отправляем в UTC!
-                notify_at: notifyAtValue,
-                user_timezone: userTimezone,
-            };
+                    // Если дедлайн только у одного, он ВЫШЕ
+                    if (aDueEl && !bDueEl) return -1; // a с дедлайном выше b без дедлайна
+                    if (!aDueEl && bDueEl) return 1; // b с дедлайном выше a без дедлайна
 
-            console.log("Sending data:", data);
-
-            // Блокируем кнопку
-            const submitBtn = document.getElementById("submit-btn");
-            const submitText = document.getElementById("submit-text");
-            const submitIcon = document.getElementById("submit-icon");
-            const submitSpinner = document.getElementById("submit-spinner");
-
-            submitBtn.disabled = true;
-            submitText.textContent = "Adding...";
-            submitIcon.classList.add("hidden");
-            submitSpinner.classList.remove("hidden");
-
-            try {
-                const response = await fetch("/add", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(data),
+                    // Если у обоих нет дедлайна, новые ВЫШЕ (большая дата создания = выше)
+                    const aCreated = new Date(a.dataset.created);
+                    const bCreated = new Date(b.dataset.created);
+                    return bCreated - aCreated; // bCreated > aCreated? тогда b выше
                 });
 
-                if (handleAuthError(response)) return;
-
-                if (response.ok) {
-                    // Успешно - сбрасываем форму
-                    titleInput.value = "";
-                    descriptionInput.value = "";
-                    initializeForm(); // Сбрасываем к дефолтным значениям
-                    titleInput.focus();
-
-                    // Показываем сообщение об успехе
-                    submitText.textContent = "Added!";
-                    submitIcon.classList.remove("hidden");
-                    submitSpinner.classList.add("hidden");
-
-                    setTimeout(() => {
-                        submitText.textContent = "Add Task";
-                        submitBtn.disabled = false;
-                        window.location.reload();
-                    }, 1500);
-                } else {
-                    const error = await response.json();
-                    alert(error.detail || error.message || "Error adding task");
-                    submitBtn.disabled = false;
-                    submitText.textContent = "Add Task";
-                    submitIcon.classList.remove("hidden");
-                    submitSpinner.classList.add("hidden");
-                }
-            } catch (err) {
-                console.error(err);
-                alert("Network error");
-                submitBtn.disabled = false;
-                submitText.textContent = "Add Task";
-                submitIcon.classList.remove("hidden");
-                submitSpinner.classList.add("hidden");
+                // Перемещаем элементы в правильном порядке
+                items.forEach((item) => {
+                    list.appendChild(item);
+                });
             }
-        });
 
-        // Task Actions
-        list.addEventListener("click", async (e) => {
-            const li = e.target.closest(".todo-item");
-            if (!li) return;
+            function escapeHtml(text) {
+                if (!text) return "";
+                const div = document.createElement("div");
+                div.textContent = text;
+                return div.innerHTML;
+            }
 
-            const id = li.dataset.id;
-            const button = e.target.closest("button");
-            if (!button) return;
+            function updateTaskCount() {
+                const allTasks = document.querySelectorAll(".todo-item");
+                const count = allTasks.length;
+                const completed = document.querySelectorAll(
+                    '[data-completed="true"]',
+                ).length;
+                const pending = count - completed;
 
-            // Toggle
-            if (button.classList.contains("toggle-btn")) {
-                button.disabled = true;
-                li.style.opacity = "0.5";
-                try {
-                    const response = await fetch(`/toggle/${id}`, {
-                        method: "POST",
-                    });
+                // Обновляем счетчик завершенных
+                const completedCountEl =
+                    document.getElementById("completed-count");
+                if (completedCountEl) {
+                    completedCountEl.textContent = `(${completed})`;
+                }
 
-                    console.log(
-                        `[POST /toggle/${id}] Status: ${response.status} ${response.statusText}`,
-                    );
-
-                    if (handleAuthError(response)) return;
-
-                    if (response.ok) {
-                        console.log(
-                            `[POST /toggle/${id}] Success - reloading page`,
-                        );
-                        window.location.reload();
+                // Показываем/скрываем секцию завершенных
+                const completedSection =
+                    document.getElementById("completed-section");
+                if (completedSection) {
+                    if (completed > 0) {
+                        completedSection.classList.remove("hidden");
                     } else {
-                        console.error(
-                            `[POST /toggle/${id}] Error:`,
-                            response.status,
-                        );
-                        alert("Failed to update task");
-                        button.disabled = false;
-                        li.style.opacity = "1";
+                        completedSection.classList.add("hidden");
                     }
-                } catch (err) {
-                    console.error(err);
-                    alert("Failed to update task");
-                    button.disabled = false;
-                    li.style.opacity = "1";
                 }
+
+                document.getElementById("task-count").textContent = count;
+                document.querySelector(
+                    ".text-emerald-400.font-medium",
+                ).textContent = completed;
+                document.querySelector(
+                    ".text-amber-400.font-medium",
+                ).textContent = pending;
             }
 
-            // Delete
-            else if (button.classList.contains("delete-btn")) {
-                todoToDelete = li;
-                deleteModal.classList.remove("hidden");
-            }
+            // ==================== ТАЙМЕРЫ И ДАТЫ ====================
 
-            // Edit
-            else if (button.classList.contains("edit-btn")) {
-                if (li.classList.contains("editing")) return;
-
-                li.classList.add("editing");
-
-                const titleSpan = li.querySelector(".todo-title");
-                const descSpan = li.querySelector(".todo-description");
-                const actionButtons = li.querySelector(".action-buttons");
-
-                const originalTitle = titleSpan.textContent.trim();
-                const originalDesc = descSpan
-                    ? descSpan.textContent.trim()
-                    : "";
-
-                titleSpan.style.display = "none";
-                if (descSpan) descSpan.style.display = "none";
-                actionButtons.style.display = "none";
-
-                const editForm = document.createElement("form");
-                editForm.className = "edit-form mt-3 space-y-3";
-                editForm.innerHTML = `
-                    <input type="text" class="edit-title w-full bg-zinc-950/50 border border-violet-500/50 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:ring-1 focus:ring-violet-500/20" value="${originalTitle.replace(/"/g, "&quot;")}" placeholder="Task title" required autofocus>
-                    <textarea class="edit-description w-full bg-zinc-950/50 border border-violet-500/50 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:ring-1 focus:ring-violet-500/20 resize-none" placeholder="Description" rows="2">${originalDesc.replace(/"/g, "&quot;")}</textarea>
-                    <div class="flex gap-2">
-                        <button type="submit" class="save-btn px-4 py-2 bg-violet-500 hover:bg-violet-600 text-white text-sm font-medium rounded-lg transition-colors">Save</button>
-                        <button type="button" class="cancel-btn px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-medium rounded-lg transition-colors">Cancel</button>
-                    </div>
-                `;
-
-                titleSpan.parentNode.insertBefore(editForm, titleSpan);
-
-                // Save
-                editForm.addEventListener("submit", async (e) => {
-                    e.preventDefault();
-
-                    const saveBtn = editForm.querySelector(".save-btn");
-                    const originalSaveText = saveBtn.textContent;
-
-                    const newTitle = editForm
-                        .querySelector(".edit-title")
-                        .value.trim();
-                    const newDesc = editForm
-                        .querySelector(".edit-description")
-                        .value.trim();
-
-                    if (!newTitle) {
-                        editForm.querySelector(".edit-title").focus();
-                        return;
-                    }
-
-                    saveBtn.disabled = true;
-                    saveBtn.textContent = "Saving...";
-
-                    try {
-                        const response = await fetch(`/update/${id}`, {
-                            method: "POST",
-                            headers: {
-                                "Content-Type":
-                                    "application/x-www-form-urlencoded",
-                            },
-                            body: new URLSearchParams({
-                                title: newTitle,
-                                description: newDesc,
-                            }),
-                        });
-
-                        console.log(
-                            `[POST /update/${id}] Status: ${response.status} ${response.statusText}`,
-                        );
-                        const result = await response.json();
-
-                        if (response.ok && result.status === "ok") {
-                            console.log(`[POST /update/${id}] Success`);
-                            titleSpan.textContent = newTitle;
-
-                            if (newDesc) {
-                                if (!descSpan) {
-                                    const newDescSpan =
-                                        document.createElement("p");
-                                    newDescSpan.className =
-                                        "todo-description text-xs text-zinc-400 mt-1.5 break-words";
-                                    titleSpan.after(newDescSpan);
-                                }
-                                const currentDescSpan =
-                                    li.querySelector(".todo-description");
-                                if (currentDescSpan) {
-                                    currentDescSpan.textContent = newDesc;
-                                    currentDescSpan.style.display = "block";
-                                }
-                            } else if (descSpan) {
-                                descSpan.remove();
-                            }
-
-                            titleSpan.style.display = "block";
-                            actionButtons.style.display = "flex";
-                            editForm.remove();
-                            li.classList.remove("editing");
-                        } else {
-                            console.error(
-                                `[POST /update/${id}] Error:`,
-                                result,
-                            );
-                            alert(result.message || "Error updating task");
-                            saveBtn.disabled = false;
-                            saveBtn.textContent = originalSaveText;
-                        }
-                    } catch (err) {
-                        console.error(err);
-                        alert("Network error");
-                        saveBtn.disabled = false;
-                        saveBtn.textContent = originalSaveText;
-                    }
-                });
-
-                // Cancel
-                editForm
-                    .querySelector(".cancel-btn")
-                    .addEventListener("click", () => {
-                        titleSpan.style.display = "block";
-                        if (descSpan) descSpan.style.display = "block";
-                        actionButtons.style.display = "flex";
-                        editForm.remove();
-                        li.classList.remove("editing");
+            function initializeTaskTimers(taskElement) {
+                const deadlineTimeEl =
+                    taskElement.querySelector(".deadline-time");
+                if (deadlineTimeEl && deadlineTimeEl.dataset.deadline) {
+                    const date = new Date(deadlineTimeEl.dataset.deadline);
+                    deadlineTimeEl.textContent = date.toLocaleString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        hour12: false,
                     });
-
-                editForm.addEventListener("keydown", (e) => {
-                    if (e.key === "Escape") {
-                        editForm.querySelector(".cancel-btn").click();
-                    }
-                });
-            }
-        });
-
-        // Delete Modal
-        confirmBtn.addEventListener("click", async () => {
-            if (!todoToDelete) return;
-
-            const id = todoToDelete.dataset.id;
-            confirmBtn.disabled = true;
-            confirmBtn.textContent = "Deleting...";
-
-            try {
-                const response = await fetch(`/delete/${id}`, {
-                    method: "POST",
-                });
-
-                console.log(
-                    `[POST /delete/${id}] Status: ${response.status} ${response.statusText}`,
-                );
-
-                if (handleAuthError(response)) return;
-
-                if (response.ok) {
-                    console.log(
-                        `[POST /delete/${id}] Success - reloading page`,
-                    );
-                    todoToDelete.style.transform = "scale(0.95)";
-                    todoToDelete.style.opacity = "0";
-                    setTimeout(() => {
-                        window.location.reload();
-                    }, 200);
-                } else {
-                    console.error(
-                        `[POST /delete/${id}] Error:`,
-                        response.status,
-                    );
-                    alert("Failed to delete task");
-                    confirmBtn.disabled = false;
-                    confirmBtn.textContent = "Delete";
-                }
-            } catch (err) {
-                console.error(`[POST /delete/${id}] Network error:`, err);
-                alert("Network error. Failed to delete task");
-                confirmBtn.disabled = false;
-                confirmBtn.textContent = "Delete";
-            } finally {
-                deleteModal.classList.add("hidden");
-                todoToDelete = null;
-            }
-        });
-
-        cancelBtn.addEventListener("click", () => {
-            deleteModal.classList.add("hidden");
-            todoToDelete = null;
-        });
-
-        document.addEventListener("keydown", (e) => {
-            if (
-                e.key === "Escape" &&
-                !deleteModal.classList.contains("hidden")
-            ) {
-                deleteModal.classList.add("hidden");
-                todoToDelete = null;
-            }
-        });
-
-        deleteModal.addEventListener("click", (e) => {
-            if (e.target === deleteModal) {
-                deleteModal.classList.add("hidden");
-                todoToDelete = null;
-            }
-        });
-
-        function updateTaskCount() {
-            const count = document.querySelectorAll(".todo-item").length;
-            document.getElementById("task-count").textContent = count;
-        }
-
-        // Telegram integration
-        async function loadTelegramStatus() {
-            console.log("Loading Telegram status...");
-            try {
-                const res = await fetch("/telegram/status");
-                if (!res.ok) {
-                    console.error(
-                        "Failed to load Telegram status:",
-                        res.status,
-                    );
-                    return;
                 }
 
-                const data = await res.json();
-                console.log("Telegram status data:", data);
-
-                const tgStatusText = document.getElementById("tg-status-text");
-                const tgActionBtn = document.getElementById("tg-action-btn");
-                const tgCodeBox = document.getElementById("tg-code-box");
-                const tgBotLink = document.getElementById("tg-bot-link");
-
-                if (!tgStatusText || !tgActionBtn) {
-                    console.error("Telegram elements not found");
-                    return;
-                }
-
-                if (data.connected) {
-                    tgStatusText.textContent = "Connected";
-                    tgStatusText.className = "text-xs text-emerald-400 mt-1";
-                    tgActionBtn.textContent = "Disconnect";
-                    tgActionBtn.classList.remove("hidden");
-                    tgActionBtn.onclick = unlinkTelegram;
-                    if (tgCodeBox) tgCodeBox.classList.add("hidden");
-                } else {
-                    tgStatusText.textContent = "Not connected";
-                    tgStatusText.className = "text-xs text-amber-400 mt-1";
-                    tgActionBtn.textContent = "Connect";
-                    tgActionBtn.classList.remove("hidden");
-                    tgActionBtn.onclick = linkTelegram;
-                    if (tgBotLink) tgBotLink.classList.add("hidden");
-                }
-            } catch (error) {
-                console.error("Error loading Telegram status:", error);
-                const tgStatusText = document.getElementById("tg-status-text");
-                if (tgStatusText) {
-                    tgStatusText.textContent = "Error checking status";
-                    tgStatusText.className = "text-xs text-red-400 mt-1";
+                const createdTimeEl =
+                    taskElement.querySelector(".created-time");
+                if (createdTimeEl && createdTimeEl.dataset.created) {
+                    const date = new Date(createdTimeEl.dataset.created);
+                    createdTimeEl.textContent = date.toLocaleString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        hour12: false,
+                    });
                 }
             }
-        }
 
-        async function linkTelegram() {
-            const tgActionBtn = document.getElementById("tg-action-btn");
-            const tgCodeBox = document.getElementById("tg-code-box");
-            const tgCode = document.getElementById("tg-code");
-            const tgBotLink = document.getElementById("tg-bot-link");
+            function updateSingleDueTimer(el) {
+                if (!el.dataset.due) return;
 
-            if (!tgActionBtn) return;
-
-            tgActionBtn.disabled = true;
-
-            try {
-                const res = await fetch("/telegram/link", { method: "POST" });
-                const data = await res.json();
-
-                if (tgCode) tgCode.textContent = `/start ${data.code}`;
-                if (tgCodeBox) tgCodeBox.classList.remove("hidden");
-
-                if (data.bot_url && tgBotLink) {
-                    tgBotLink.href = data.bot_url;
-                    tgBotLink.classList.remove("hidden");
-                }
-
-                tgActionBtn.disabled = false;
-            } catch (error) {
-                console.error("Error linking Telegram:", error);
-                tgActionBtn.disabled = false;
-            }
-        }
-
-        async function unlinkTelegram() {
-            const tgActionBtn = document.getElementById("tg-action-btn");
-            const tgCodeBox = document.getElementById("tg-code-box");
-            const tgBotLink = document.getElementById("tg-bot-link");
-
-            if (!tgActionBtn) return;
-
-            tgActionBtn.disabled = true;
-
-            try {
-                await fetch("/telegram/unlink", { method: "POST" });
-
-                if (tgCodeBox) tgCodeBox.classList.add("hidden");
-                tgActionBtn.disabled = false;
-
-                // Перезагружаем статус
-                loadTelegramStatus();
-
-                if (tgBotLink) tgBotLink.classList.add("hidden");
-            } catch (error) {
-                console.error("Error unlinking Telegram:", error);
-                tgActionBtn.disabled = false;
-            }
-        }
-
-        // Инициализируем Telegram статус
-        loadTelegramStatus();
-
-        // ==================== КОНВЕРТАЦИЯ ВРЕМЕНИ В ЛОКАЛЬНУЮ ЗОНУ ====================
-        // С бэкенда приходят даты в UTC с timezone (например "2026-01-24 21:30:00+03")
-        // JavaScript автоматически конвертирует их в локальное время браузера
-        function updateDueTimers() {
-            // Обновляем статичное отображение времени дедлайна
-            document.querySelectorAll(".deadline-time").forEach((el) => {
-                const dateString = el.dataset.deadline;
-                const dueDate = new Date(dateString);
-
-                // Форматируем дату в локальное время пользователя
-                const options = {
-                    month: "short",
-                    day: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    hour12: false,
-                };
-                el.textContent = dueDate.toLocaleString("en-US", options);
-            });
-
-            // Обновляем отображение времени создания задачи
-            document.querySelectorAll(".created-time").forEach((el) => {
-                const dateString = el.dataset.created;
-                const createdDate = new Date(dateString);
-
-                // Форматируем дату в локальное время пользователя
-                const options = {
-                    month: "short",
-                    day: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    hour12: false,
-                };
-                el.textContent = createdDate.toLocaleString("en-US", options);
-            });
-
-            // Обновляем таймеры обратного отсчета
-            document.querySelectorAll("[data-due]").forEach((el) => {
-                // Дата с бэка в формате ISO (с timezone)
-                const dateString = el.dataset.due;
-
-                // Создаем Date из строки - JS автоматически конвертирует в локальное время браузера
-                const dueAtLocal = new Date(dateString);
-
+                const dueAt = new Date(el.dataset.due);
                 const now = new Date();
-                const diff = dueAtLocal - now;
+                const diff = dueAt - now;
 
                 if (diff <= 0) {
                     el.innerHTML = `
-                        <svg class="w-4 h-4 inline-block align-middle mr-1 text-red-400" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
-                        </svg>
-                        <span class="align-middle">Overdue!</span>
-                    `;
-                    el.classList.add("text-red-400");
-                    el.classList.remove("text-amber-400", "text-green-400");
+                <svg class="w-4 h-4 inline-block align-middle mr-1 text-red-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                </svg>
+                <span class="align-middle">Overdue!</span>
+            `;
+                    el.className = "text-xs text-red-400 ml-2";
                 } else if (diff < 3600000) {
                     const minutes = Math.floor(diff / 1000 / 60);
                     const seconds = Math.floor((diff / 1000) % 60);
                     el.innerHTML = `
-                        <svg class="w-4 h-4 inline-block align-middle mr-1 text-red-400 animate-pulse" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
-                        </svg>
-                        <span class="align-middle">${minutes}m ${seconds}s left</span>
-                    `;
-                    el.classList.add("text-red-400");
-                    el.classList.remove("text-amber-400", "text-green-400");
+                <svg class="w-4 h-4 inline-block align-middle mr-1 text-red-400 animate-pulse" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                </svg>
+                <span class="align-middle">${minutes}m ${seconds}s left</span>
+            `;
+                    el.className = "text-xs text-red-400 ml-2";
                 } else if (diff < 86400000) {
                     const hours = Math.floor(diff / 1000 / 60 / 60);
                     const minutes = Math.floor((diff / 1000 / 60) % 60);
                     el.innerHTML = `
-                        <svg class="w-4 h-4 inline-block align-middle mr-1 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
-                        </svg>
-                        <span class="align-middle">${hours}h ${minutes}m left</span>
-                    `;
-                    el.classList.add("text-amber-400");
-                    el.classList.remove("text-red-400", "text-green-400");
+                <svg class="w-4 h-4 inline-block align-middle mr-1 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                </svg>
+                <span class="align-middle">${hours}h ${minutes}m left</span>
+            `;
+                    el.className = "text-xs text-amber-400 ml-2";
                 } else {
                     const days = Math.floor(diff / 1000 / 60 / 60 / 24);
                     const hours = Math.floor((diff / 1000 / 60 / 60) % 24);
                     el.innerHTML = `
-                        <svg class="w-4 h-4 inline-block align-middle mr-1 text-green-400" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
-                        </svg>
-                        <span class="align-middle">${days}d ${hours}h left</span>
-                    `;
-                    el.classList.add("text-green-400");
-                    el.classList.remove("text-red-400", "text-amber-400");
+                <svg class="w-4 h-4 inline-block align-middle mr-1 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                </svg>
+                <span class="align-middle">${days}d ${hours}h left</span>
+            `;
+                    el.className = "text-xs text-green-400 ml-2";
+                }
+            }
+
+            function updateDueTimers() {
+                document.querySelectorAll(".deadline-time").forEach((el) => {
+                    if (!el.dataset.deadline) return;
+                    const date = new Date(el.dataset.deadline);
+                    el.textContent = date.toLocaleString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        hour12: false,
+                    });
+                });
+
+                document.querySelectorAll(".created-time").forEach((el) => {
+                    if (!el.dataset.created) return;
+                    const date = new Date(el.dataset.created);
+                    el.textContent = date.toLocaleString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        hour12: false,
+                    });
+                });
+
+                document
+                    .querySelectorAll("[data-due]")
+                    .forEach(updateSingleDueTimer);
+            }
+
+            // ==================== УПРАВЛЕНИЕ ФОРМОЙ ====================
+
+            function setDefaultDueAt() {
+                const now = new Date();
+                const fiveMinutesLater = new Date(
+                    now.getTime() + 5 * 60 * 1000,
+                );
+
+                // Форматируем в локальное время для datetime-local
+                const localTimeString =
+                    formatDateForDateTimeLocal(fiveMinutesLater);
+                dueAtInput.value = localTimeString;
+            }
+
+            function toggleNotifyAtField() {
+                if (enableNotifyCheckbox.checked) {
+                    notifyAtInput.disabled = false;
+                    notifyAtInput.style.opacity = "1";
+                    autoSetNotifyTime();
+                } else {
+                    notifyAtInput.disabled = true;
+                    notifyAtInput.style.opacity = "0.5";
+                    notifyAtInput.value = "";
+                }
+            }
+
+            function autoSetNotifyTime() {
+                if (!dueAtInput.value || !enableNotifyCheckbox.checked) return;
+
+                // Получаем дату дедлайна из datetime-local (уже в локальном времени)
+                const deadlineDate = new Date(dueAtInput.value);
+
+                // Вычитаем 30 минут
+                const notifyDate = new Date(
+                    deadlineDate.getTime() - 30 * 60 * 1000,
+                );
+                const now = new Date();
+
+                if (notifyDate > now) {
+                    // Форматируем в локальное время для datetime-local
+                    notifyAtInput.value =
+                        formatDateForDateTimeLocal(notifyDate);
+                } else {
+                    notifyAtInput.value = "";
+                }
+            }
+
+            function initializeForm() {
+                setDefaultDueAt();
+                enableNotifyCheckbox.checked = false;
+                toggleNotifyAtField();
+                notifyAtInput.style.display = "block";
+            }
+
+            // ==================== ДОБАВЛЕНИЕ ЗАДАЧ ====================
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                const editingId = form.dataset.editingId;
+                const isEditing = !!editingId;
+
+                const title = titleInput.value.trim();
+                if (!title) {
+                    alert("Please enter a task title");
+                    titleInput.focus();
+                    return;
+                }
+
+                // Валидация дат
+                let deadlineDate = null;
+                let notifyDate = null;
+
+                // Преобразуем локальное время в Date объект
+                if (dueAtInput.value) {
+                    // datetime-local возвращает время в локальной зоне
+                    deadlineDate = new Date(dueAtInput.value);
+
+                    // Проверяем, что время в будущем
+                    const now = new Date();
+                    if (deadlineDate <= now) {
+                        alert(
+                            "Please select a future date and time for deadline",
+                        );
+                        dueAtInput.focus();
+                        return;
+                    }
+                }
+
+                if (enableNotifyCheckbox.checked && notifyAtInput.value) {
+                    notifyDate = new Date(notifyAtInput.value);
+
+                    // Валидация времени уведомления
+                    if (deadlineDate) {
+                        if (notifyDate >= deadlineDate) {
+                            alert(
+                                "Notification time must be before the deadline",
+                            );
+                            notifyAtInput.focus();
+                            return;
+                        }
+
+                        const now = new Date();
+                        if (notifyDate <= now) {
+                            alert("Notification time must be in the future");
+                            notifyAtInput.focus();
+                            return;
+                        }
+                    }
+                }
+
+                // Подготавливаем данные - преобразуем в ISO строки (UTC)
+                const taskData = {
+                    title: title,
+                    description: descriptionInput.value.trim() || null,
+                    due_at: deadlineDate ? deadlineDate.toISOString() : null,
+                    notify_at: notifyDate ? notifyDate.toISOString() : null,
+                    user_timezone: userTimezone,
+                };
+
+                // Блокируем кнопку
+                const submitBtn = document.getElementById("submit-btn");
+                const submitText = document.getElementById("submit-text");
+                const submitSpinner = document.getElementById("submit-spinner");
+
+                submitBtn.disabled = true;
+                submitText.textContent = isEditing
+                    ? "Updating..."
+                    : "Creating...";
+                submitSpinner.classList.remove("hidden");
+
+                try {
+                    let response;
+
+                    if (isEditing) {
+                        // Режим редактирования
+                        response = await fetch(`/update/${editingId}`, {
+                            method: "PUT",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify(taskData),
+                        });
+                    } else {
+                        // Режим создания
+                        response = await fetch("/add", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify(taskData),
+                        });
+                    }
+
+                    if (handleAuthError(response)) return;
+
+                    if (response.ok) {
+                        const updatedTodo = await response.json();
+
+                        // Сбрасываем форму
+                        form.reset();
+                        initializeForm();
+
+                        // Сбрасываем режим редактирования
+                        delete form.dataset.editingId;
+                        submitText.textContent = "Add Task";
+
+                        // Скрываем кнопку отмены
+                        const cancelEditBtn =
+                            document.getElementById("cancel-edit-btn");
+                        cancelEditBtn.classList.add("hidden");
+
+                        if (isEditing) {
+                            // Обновляем существующую задачу
+                            const existingTask = document.querySelector(
+                                `[data-id="${editingId}"]`,
+                            );
+                            if (existingTask) {
+                                existingTask.remove();
+                            }
+                            addTaskToList(updatedTodo);
+                            sortTaskList();
+
+                            // Показываем уведомление об обновлении
+                            showToast(
+                                "edit",
+                                "Task updated!",
+                                updatedTodo.title,
+                            );
+                        } else {
+                            // Добавляем новую задачу в список
+                            addTaskToList(updatedTodo);
+
+                            // Показываем уведомление о создании
+                            showSuccessToast(updatedTodo.title);
+                        }
+                    } else {
+                        const error = await response.json();
+                        alert(
+                            error.detail ||
+                                (isEditing
+                                    ? "Error updating task"
+                                    : "Error adding task"),
+                        );
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert("Network error");
+                } finally {
+                    submitBtn.disabled = false;
+                    submitText.textContent = isEditing
+                        ? "Update Task"
+                        : "Add Task";
+                    submitSpinner.classList.add("hidden");
                 }
             });
+
+            function showToast(type, title, taskTitle = "") {
+                const configs = {
+                    success: {
+                        bgColor: "bg-emerald-500",
+                        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>',
+                        title: title || "Task added!",
+                    },
+                    delete: {
+                        bgColor: "bg-red-500",
+                        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>',
+                        title: title || "Task deleted!",
+                    },
+                    edit: {
+                        bgColor: "bg-violet-500",
+                        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>',
+                        title: title || "Task updated!",
+                    },
+                };
+
+                const config = configs[type] || configs.success;
+                const toast = document.createElement("div");
+                toast.className = "success-toast";
+                toast.innerHTML = `
+            <div class="flex items-center gap-3">
+                <div class="w-5 h-5 rounded-full ${config.bgColor} flex items-center justify-center animate-checkmark-pop">
+                    <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                        ${config.icon}
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-white">${config.title}</p>
+                    ${taskTitle ? `<p class="text-xs text-zinc-400 truncate max-w-xs">"${escapeHtml(taskTitle)}"</p>` : ""}
+                </div>
+            </div>
+        `;
+
+                document.body.appendChild(toast);
+
+                setTimeout(() => toast.classList.add("show"), 10);
+                setTimeout(() => {
+                    toast.classList.remove("show");
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            }
+
+            function showSuccessToast(taskTitle) {
+                showToast("success", "Task added!", taskTitle);
+            }
+
+            // ==================== СОЗДАНИЕ ЭЛЕМЕНТА ЗАДАЧИ ====================
+
+            function addTaskToList(todo) {
+                const targetList = todo.completed
+                    ? document.getElementById("completed-todo-list")
+                    : document.getElementById("active-todo-list");
+
+                if (!targetList) {
+                    console.error("Target list not found for todo:", todo);
+                    return;
+                }
+
+                const emptyState = document.getElementById("empty-state");
+
+                if (emptyState) emptyState.classList.add("hidden");
+
+                // Создаем элемент задачи
+                const li = document.createElement("li");
+                li.className = `todo-item group bg-zinc-900/30 border border-zinc-800/50 rounded-lg p-4 hover:border-zinc-700/50 hover:bg-zinc-900/50 transition-all animate-task-appear`;
+                li.dataset.id = todo.id;
+                li.dataset.completed = todo.completed ? "true" : "false";
+                li.dataset.created =
+                    todo.created_at || new Date().toISOString();
+                if (todo.notify_at) {
+                    li.dataset.notifyAt = todo.notify_at;
+                }
+
+                // Показываем секцию завершенных если нужно
+                if (todo.completed) {
+                    const completedSection =
+                        document.getElementById("completed-section");
+                    completedSection.classList.remove("hidden");
+                }
+
+                // Генерируем HTML
+                const dueAtISO = todo.due_at;
+                const createdAtISO =
+                    todo.created_at || new Date().toISOString();
+
+                let html = "";
+
+                if (dueAtISO) {
+                    html += `
+                <div class="deadline-info flex items-center gap-2 mb-2">
+                    <span class="text-xs text-zinc-500">
+                        Deadline:
+                        <span class="deadline-time" data-deadline="${dueAtISO}"></span>
+                    </span>
+                    <span class="text-xs text-amber-400 ml-2" data-due="${dueAtISO}"></span>
+                </div>
+            `;
+                }
+
+                html += `
+            <div class="flex items-start gap-4">
+                <button class="toggle-btn flex-shrink-0 mt-0.5">
+                    <div class="w-5 h-5 rounded border ${todo.completed ? "bg-violet-500 border-violet-500" : "border-zinc-700 hover:border-violet-500/50"} flex items-center justify-center transition-all">
+                        ${
+                            todo.completed
+                                ? `
+                            <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        `
+                                : ""
+                        }
+                    </div>
+                </button>
+
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex-1 min-w-0">
+                            <h3 class="todo-title text-sm font-medium ${todo.completed ? "line-through text-zinc-500" : "text-zinc-100"} break-words">
+                                ${escapeHtml(todo.title)}
+                            </h3>
+                            ${
+                                todo.description
+                                    ? `
+                            <p class="todo-description text-xs ${todo.completed ? "line-through text-zinc-600" : "text-zinc-400"} mt-1.5 break-words">
+                                ${escapeHtml(todo.description)}
+                            </p>
+                            `
+                                    : ""
+                            }
+                            <div class="flex items-center gap-2 mt-2">
+                                <span class="text-xs text-zinc-500">
+                                    <span class="created-time" data-created="${createdAtISO}"></span>
+                                </span>
+                                <span class="px-2 py-0.5 text-xs rounded ${todo.completed ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20" : "bg-amber-500/10 text-amber-400 border border-amber-500/20"}">
+                                    ${todo.completed ? "Done" : "Todo"}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons flex gap-1 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button class="edit-btn p-1.5 text-zinc-500 hover:text-violet-400 hover:bg-violet-500/10 rounded transition-all" title="Edit">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                            </button>
+                            <button class="delete-btn p-1.5 text-zinc-500 hover:text-red-400 hover:bg-red-500/10 rounded transition-all" title="Delete">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+                li.innerHTML = html;
+                targetList.appendChild(li);
+
+                // Настройка обработчиков
+                setupTaskEventListeners(li);
+
+                // Инициализация таймеров
+                initializeTaskTimers(li);
+                updateSingleDueTimer(li.querySelector("[data-due]"));
+
+                // Обновление счетчиков и сортировка
+                updateTaskCount();
+                sortTaskList();
+            }
+
+            // ==================== ОБРАБОТЧИКИ СОБЫТИЙ ДЛЯ ЗАДАЧ ====================
+
+            function setupTaskEventListeners(taskElement) {
+                const toggleBtn = taskElement.querySelector(".toggle-btn");
+                const deleteBtn = taskElement.querySelector(".delete-btn");
+                const editBtn = taskElement.querySelector(".edit-btn");
+                const id = taskElement.dataset.id;
+
+                toggleBtn.addEventListener("click", async () => {
+                    toggleBtn.disabled = true;
+
+                    try {
+                        const response = await fetch(`/toggle/${id}`, {
+                            method: "POST",
+                        });
+
+                        if (handleAuthError(response)) return;
+
+                        if (response.ok) {
+                            const result = await response.json();
+
+                            // Обновляем состояние элемента
+                            const isCompleted = result.completed;
+                            taskElement.dataset.completed = isCompleted
+                                ? "true"
+                                : "false";
+
+                            // Обновляем визуальное состояние
+                            const checkboxDiv = toggleBtn.querySelector("div");
+                            const title =
+                                taskElement.querySelector(".todo-title");
+                            const description =
+                                taskElement.querySelector(".todo-description");
+                            const statusBadge =
+                                taskElement.querySelector(".px-2.py-0\\.5");
+
+                            if (isCompleted) {
+                                checkboxDiv.className =
+                                    "w-5 h-5 rounded border bg-violet-500 border-violet-500 flex items-center justify-center transition-all";
+                                checkboxDiv.innerHTML = `
+                            <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        `;
+                                title.classList.add(
+                                    "line-through",
+                                    "text-zinc-500",
+                                );
+                                title.classList.remove("text-zinc-100");
+
+                                if (description) {
+                                    description.classList.add(
+                                        "line-through",
+                                        "text-zinc-600",
+                                    );
+                                    description.classList.remove(
+                                        "text-zinc-400",
+                                    );
+                                }
+
+                                if (statusBadge) {
+                                    statusBadge.textContent = "Done";
+                                    statusBadge.className =
+                                        "px-2 py-0.5 text-xs rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+                                }
+                            } else {
+                                checkboxDiv.className =
+                                    "w-5 h-5 rounded border border-zinc-700 hover:border-violet-500/50 flex items-center justify-center transition-all";
+                                checkboxDiv.innerHTML = "";
+                                title.classList.remove(
+                                    "line-through",
+                                    "text-zinc-500",
+                                );
+                                title.classList.add("text-zinc-100");
+
+                                if (description) {
+                                    description.classList.remove(
+                                        "line-through",
+                                        "text-zinc-600",
+                                    );
+                                    description.classList.add("text-zinc-400");
+                                }
+
+                                if (statusBadge) {
+                                    statusBadge.textContent = "Todo";
+                                    statusBadge.className =
+                                        "px-2 py-0.5 text-xs rounded bg-amber-500/10 text-amber-400 border border-amber-500/20";
+                                }
+                            }
+
+                            // Перемещаем задачу в нужный список
+                            const targetList = isCompleted
+                                ? document.getElementById("completed-todo-list")
+                                : document.getElementById("active-todo-list");
+                            targetList.appendChild(taskElement);
+
+                            // Сортируем и обновляем счетчики
+                            sortTaskList();
+                            updateTaskCount();
+                        } else {
+                            alert("Failed to update task");
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        alert("Failed to update task");
+                    } finally {
+                        toggleBtn.disabled = false;
+                    }
+                });
+
+                deleteBtn.addEventListener("click", () => {
+                    todoToDelete = taskElement;
+                    deleteModal.classList.remove("hidden");
+                });
+
+                // Обработчик inline редактирования
+                if (editBtn) {
+                    editBtn.addEventListener("click", () => {
+                        // Проверяем, не в режиме редактирования ли уже
+                        if (taskElement.classList.contains("editing")) return;
+
+                        const titleEl =
+                            taskElement.querySelector(".todo-title");
+                        const descriptionEl =
+                            taskElement.querySelector(".todo-description");
+                        const dueEl = taskElement.querySelector("[data-due]");
+                        const deadlineInfoEl =
+                            taskElement.querySelector(".deadline-info");
+                        const contentDiv =
+                            taskElement.querySelector(".flex-1.min-w-0");
+                        const actionsDiv =
+                            taskElement.querySelector(".action-buttons");
+
+                        const currentTitle = titleEl?.textContent?.trim() || "";
+                        const currentDescription =
+                            descriptionEl?.textContent?.trim() || "";
+                        const currentDueAt = dueEl ? dueEl.dataset.due : "";
+                        const currentNotifyAt =
+                            taskElement.dataset.notifyAt || "";
+
+                        // Скрываем оригинальный контент
+                        titleEl.style.display = "none";
+                        if (descriptionEl) descriptionEl.style.display = "none";
+                        if (deadlineInfoEl)
+                            deadlineInfoEl.style.display = "none";
+                        actionsDiv.style.display = "none";
+
+                        // Создаем форму редактирования
+                        const editForm = document.createElement("div");
+                        editForm.className = "edit-mode-inputs";
+                        editForm.innerHTML = `
+                        <div>
+                            <label class="edit-mode-label">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                                </svg>
+                                Title
+                            </label>
+                            <input type="text" class="edit-title-input" value="${escapeHtml(currentTitle)}" placeholder="Task title" required />
+                        </div>
+                        <div>
+                            <label class="edit-mode-label">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"></path>
+                                </svg>
+                                Description
+                            </label>
+                            <textarea class="edit-description-input" placeholder="Task description">${escapeHtml(currentDescription)}</textarea>
+                        </div>
+                        <div>
+                            <label class="edit-mode-label">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                Deadline
+                            </label>
+                            <input type="datetime-local" class="edit-due-input" value="${currentDueAt ? formatDateForDateTimeLocal(new Date(currentDueAt)) : ""}" />
+                        </div>
+                        <div>
+                            <label class="edit-mode-label">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                                </svg>
+                                Notification (optional)
+                            </label>
+                            <input type="datetime-local" class="edit-notify-input" value="${currentNotifyAt ? formatDateForDateTimeLocal(new Date(currentNotifyAt)) : ""}" />
+                        </div>
+                        <div class="edit-mode-buttons">
+                            <button type="button" class="save-edit-btn">
+                                <span>Save</span>
+                            </button>
+                            <button type="button" class="cancel-edit-btn-inline">
+                                ✕ Cancel
+                            </button>
+                        </div>
+                    `;
+
+                        contentDiv.appendChild(editForm);
+                        taskElement.classList.add("editing");
+
+                        // Фокус на первое поле
+                        editForm.querySelector(".edit-title-input").focus();
+
+                        // Обработчик сохранения
+                        const saveBtn =
+                            editForm.querySelector(".save-edit-btn");
+                        const cancelBtn = editForm.querySelector(
+                            ".cancel-edit-btn-inline",
+                        );
+
+                        saveBtn.addEventListener("click", async () => {
+                            const newTitle = editForm
+                                .querySelector(".edit-title-input")
+                                .value.trim();
+                            const newDescription = editForm
+                                .querySelector(".edit-description-input")
+                                .value.trim();
+                            const newDueAt =
+                                editForm.querySelector(".edit-due-input").value;
+                            const newNotifyAt =
+                                editForm.querySelector(
+                                    ".edit-notify-input",
+                                ).value;
+
+                            if (!newTitle) {
+                                alert("Title is required");
+                                return;
+                            }
+
+                            saveBtn.disabled = true;
+                            saveBtn.innerHTML = "<span>Saving...</span>";
+
+                            try {
+                                const taskData = {
+                                    title: newTitle,
+                                    description: newDescription || "",
+                                    due_at: newDueAt
+                                        ? new Date(newDueAt).toISOString()
+                                        : null,
+                                    notify_at: newNotifyAt
+                                        ? new Date(newNotifyAt).toISOString()
+                                        : null,
+                                    user_timezone: userTimezone,
+                                };
+
+                                console.log(
+                                    "Sending update request for task ID:",
+                                    id,
+                                );
+                                console.log("Task data:", taskData);
+
+                                const response = await fetch(`/update/${id}`, {
+                                    method: "PUT",
+                                    headers: {
+                                        "Content-Type": "application/json",
+                                    },
+                                    body: JSON.stringify(taskData),
+                                });
+
+                                console.log(
+                                    "Response status:",
+                                    response.status,
+                                );
+                                console.log("Response ok:", response.ok);
+
+                                if (handleAuthError(response)) {
+                                    saveBtn.disabled = false;
+                                    saveBtn.innerHTML = "<span>💾 Save</span>";
+                                    return;
+                                }
+
+                                if (response.ok) {
+                                    const updatedTodo = await response.json();
+                                    console.log("Updated todo:", updatedTodo);
+
+                                    // Удаляем старый элемент и добавляем обновленный
+                                    taskElement.remove();
+                                    addTaskToList(updatedTodo);
+                                    sortTaskList();
+
+                                    // Показываем уведомление
+                                    showToast(
+                                        "edit",
+                                        "Task updated!",
+                                        updatedTodo.title,
+                                    );
+                                } else {
+                                    const errorText = await response.text();
+                                    console.error("Error response:", errorText);
+                                    try {
+                                        const error = JSON.parse(errorText);
+                                        alert(
+                                            error.detail ||
+                                                "Error updating task",
+                                        );
+                                    } catch (e) {
+                                        alert(
+                                            `Error updating task: ${response.status} ${errorText}`,
+                                        );
+                                    }
+                                    saveBtn.disabled = false;
+                                    saveBtn.innerHTML = "<span>💾 Save</span>";
+                                }
+                            } catch (err) {
+                                console.error(
+                                    "Network error updating task:",
+                                    err,
+                                );
+                                console.error("Error stack:", err.stack);
+                                console.error("Task ID:", id);
+                                alert(
+                                    `Network error: ${err.message}\nCheck console for details`,
+                                );
+                                saveBtn.disabled = false;
+                                saveBtn.innerHTML = "<span>💾 Save</span>";
+                            }
+                        });
+
+                        // Обработчик отмены
+                        const cancelEdit = () => {
+                            editForm.remove();
+                            taskElement.classList.remove("editing");
+                            titleEl.style.display = "";
+                            if (descriptionEl) descriptionEl.style.display = "";
+                            if (deadlineInfoEl)
+                                deadlineInfoEl.style.display = "";
+                            actionsDiv.style.display = "";
+                        };
+
+                        cancelBtn.addEventListener("click", cancelEdit);
+
+                        // ESC для отмены
+                        const escHandler = (e) => {
+                            if (e.key === "Escape") {
+                                cancelEdit();
+                                document.removeEventListener(
+                                    "keydown",
+                                    escHandler,
+                                );
+                            }
+                        };
+                        document.addEventListener("keydown", escHandler);
+                    });
+                }
+            }
+
+            // Настройка обработчиков для существующих задач
+            document
+                .querySelectorAll(".todo-item")
+                .forEach(setupTaskEventListeners);
+
+            // ==================== УДАЛЕНИЕ ЗАДАЧ ====================
+
+            confirmBtn.addEventListener("click", async () => {
+                if (!todoToDelete) return;
+
+                const id = todoToDelete.dataset.id;
+
+                try {
+                    const response = await fetch(`/delete/${id}`, {
+                        method: "POST",
+                    });
+
+                    if (handleAuthError(response)) return;
+
+                    if (response.ok) {
+                        const taskTitle =
+                            todoToDelete
+                                .querySelector(".todo-title")
+                                ?.textContent.trim() || "Task";
+                        todoToDelete.remove();
+                        updateTaskCount();
+
+                        // Показываем уведомление об удалении
+                        showToast("delete", "Task deleted!", taskTitle);
+
+                        // Проверяем, не пустой ли список
+                        const activeTasks = document.querySelectorAll(
+                            "#active-todo-list .todo-item",
+                        );
+                        const completedTasks = document.querySelectorAll(
+                            "#completed-todo-list .todo-item",
+                        );
+                        if (
+                            activeTasks.length === 0 &&
+                            completedTasks.length === 0
+                        ) {
+                            document
+                                .getElementById("empty-state")
+                                .classList.remove("hidden");
+                        }
+                    } else {
+                        alert("Failed to delete task");
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert("Failed to delete task");
+                } finally {
+                    deleteModal.classList.add("hidden");
+                    todoToDelete = null;
+                }
+            });
+
+            cancelBtn.addEventListener("click", () => {
+                deleteModal.classList.add("hidden");
+                todoToDelete = null;
+            });
+
+            // ==================== ОТМЕНА РЕДАКТИРОВАНИЯ ====================
+
+            const cancelEditBtn = document.getElementById("cancel-edit-btn");
+            cancelEditBtn.addEventListener("click", () => {
+                // Сбрасываем форму
+                form.reset();
+                initializeForm();
+
+                // Удаляем ID редактируемой задачи
+                delete form.dataset.editingId;
+
+                // Возвращаем текст кнопки
+                const submitText = submitBtn.querySelector("span");
+                submitText.textContent = "Add Task";
+
+                // Скрываем кнопку отмены
+                cancelEditBtn.classList.add("hidden");
+            });
+
+            // ==================== ИНИЦИАЛИЗАЦИЯ ====================
+
+            // Инициализация timezone
+            const tzBadge = document.getElementById("user-tz-display");
+            if (tzBadge) {
+                tzBadge.textContent = userTimezone;
+            }
+
+            // Инициализация формы
+            initializeForm();
+
+            // События формы
+            dueAtInput.addEventListener("change", () => {
+                if (enableNotifyCheckbox.checked) {
+                    autoSetNotifyTime();
+                }
+            });
+
+            enableNotifyCheckbox.addEventListener("change", () => {
+                if (enableNotifyCheckbox.checked && dueAtInput.value) {
+                    setTimeout(autoSetNotifyTime, 10);
+                }
+                toggleNotifyAtField();
+            });
+
+            // Запуск таймеров
+            updateDueTimers();
+            setInterval(updateDueTimers, 1000);
+
+            // Сортировка задач при загрузке
+            sortTaskList();
+            updateTaskCount();
+
+            // Обработчик для сворачивания/разворачивания завершенных задач
+            const toggleCompletedBtn =
+                document.getElementById("toggle-completed");
+            const completedListWrapper = document.getElementById(
+                "completed-todo-list-wrapper",
+            );
+            const completedChevron =
+                document.getElementById("completed-chevron");
+
+            if (toggleCompletedBtn) {
+                toggleCompletedBtn.addEventListener("click", () => {
+                    completedListWrapper.classList.toggle("hidden");
+
+                    // Анимация стрелки
+                    if (completedListWrapper.classList.contains("hidden")) {
+                        completedChevron.style.transform = "rotate(-90deg)";
+                    } else {
+                        completedChevron.style.transform = "rotate(0deg)";
+                    }
+                });
+            }
+
+            // Инициализация Telegram
+            loadTelegramStatus();
+
+            // ==================== TELEGRAM FUNCTIONS ====================
+
+            async function loadTelegramStatus() {
+                try {
+                    const res = await fetch("/telegram/status");
+                    const data = await res.json();
+
+                    const tgStatusText =
+                        document.getElementById("tg-status-text");
+                    const tgActionBtn =
+                        document.getElementById("tg-action-btn");
+                    const tgCodeBox = document.getElementById("tg-code-box");
+                    const tgBotLink = document.getElementById("tg-bot-link");
+
+                    if (data.connected) {
+                        tgStatusText.textContent = "Connected";
+                        tgStatusText.className =
+                            "text-xs text-emerald-400 mt-1";
+                        tgActionBtn.textContent = "Disconnect";
+                        tgActionBtn.classList.remove("hidden");
+                        tgActionBtn.onclick = unlinkTelegram;
+                        if (tgCodeBox) tgCodeBox.classList.add("hidden");
+                    } else {
+                        tgStatusText.textContent = "Not connected";
+                        tgStatusText.className = "text-xs text-amber-400 mt-1";
+                        tgActionBtn.textContent = "Connect";
+                        tgActionBtn.classList.remove("hidden");
+                        tgActionBtn.onclick = linkTelegram;
+                        if (tgBotLink) tgBotLink.classList.add("hidden");
+                    }
+                } catch (error) {
+                    console.error("Error loading Telegram status:", error);
+                }
+            }
+
+            async function linkTelegram() {
+                const tgActionBtn = document.getElementById("tg-action-btn");
+                const tgCodeBox = document.getElementById("tg-code-box");
+                const tgCode = document.getElementById("tg-code");
+                const tgBotLink = document.getElementById("tg-bot-link");
+
+                tgActionBtn.disabled = true;
+
+                try {
+                    const res = await fetch("/telegram/link", {
+                        method: "POST",
+                    });
+                    const data = await res.json();
+
+                    if (tgCode) tgCode.textContent = `/start ${data.code}`;
+                    if (tgCodeBox) tgCodeBox.classList.remove("hidden");
+
+                    if (data.bot_url && tgBotLink) {
+                        tgBotLink.href = data.bot_url;
+                        tgBotLink.classList.remove("hidden");
+                    }
+                } catch (error) {
+                    console.error("Error linking Telegram:", error);
+                } finally {
+                    tgActionBtn.disabled = false;
+                }
+            }
+
+            async function unlinkTelegram() {
+                const tgActionBtn = document.getElementById("tg-action-btn");
+                const tgCodeBox = document.getElementById("tg-code-box");
+
+                tgActionBtn.disabled = true;
+
+                try {
+                    await fetch("/telegram/unlink", { method: "POST" });
+                    if (tgCodeBox) tgCodeBox.classList.add("hidden");
+                    loadTelegramStatus();
+                } catch (error) {
+                    console.error("Error unlinking Telegram:", error);
+                } finally {
+                    tgActionBtn.disabled = false;
+                }
+            }
+        });
+    </script>
+
+    <style>
+        /* ==================== МАСШТАБИРОВАНИЕ ==================== */
+        /* Измените значение --ui-zoom для увеличения/уменьшения интерфейса */
+        /* 100% = стандарт, 120% = увеличено, 150% = сильно увеличено и т.д. */
+        body {
+            zoom: 110%;
         }
 
-        // обновляем каждую секунду
-        setInterval(updateDueTimers, 1000);
-        updateDueTimers();
+        /* ==================== СТИЛИ ДЛЯ ЗАДАЧ ==================== */
 
-        // Вызываем updateTaskCount после загрузки
-        updateTaskCount();
-    });
-</script>
+        /* Плавная анимация для chevron */
+        #completed-chevron {
+            transition: transform 0.2s ease;
+        }
 
-<style>
-    /* Исправляем мигание обводки для notify_at */
-    #notify_at {
-        transition:
-            border-color 0.2s ease,
-            opacity 0.2s ease;
-    }
+        /* Анимация появления завершенных задач */
+        #completed-todo-list-wrapper {
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
 
-    /* Убираем конфликтующие стили */
-    #notify_at:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-        pointer-events: none; /* Отключаем взаимодействие */
-    }
+        /* Элегантное затемнение завершенных задач */
+        .todo-item[data-completed="true"] {
+            background: linear-gradient(
+                to right,
+                rgba(52, 211, 153, 0.03),
+                rgba(24, 24, 27, 0.6)
+            ) !important;
+            border-color: rgba(
+                52,
+                211,
+                153,
+                0.15
+            ) !important; /* Легкий зеленый бордер */
+            border-left: 3px solid rgba(52, 211, 153, 0.3) !important; /* Зеленая полоска слева */
+        }
 
-    #notify_at:not(:disabled) {
-        opacity: 1;
-        cursor: text;
-    }
+        .todo-item[data-completed="true"]:hover {
+            background: linear-gradient(
+                to right,
+                rgba(52, 211, 153, 0.05),
+                rgba(24, 24, 27, 0.7)
+            ) !important;
+            border-color: rgba(52, 211, 153, 0.25) !important;
+        }
 
-    /* Гарантируем, что фокус работает правильно */
-    #notify_at:focus:not(:disabled) {
-        border-color: rgba(139, 92, 246, 0.5) !important;
-        box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.2) !important;
-        outline: none !important;
-    }
+        /* Затемнение текста в завершенных задачах */
+        .todo-item[data-completed="true"] .todo-title {
+            color: rgba(161, 161, 170, 0.85) !important;
+        }
 
-    /* Выравнивание чекбокса и текста */
-    #enable-notify {
-        vertical-align: middle;
-        margin-top: -1px;
-    }
+        .todo-item[data-completed="true"] .todo-description {
+            color: rgba(113, 113, 122, 0.85) !important;
+        }
 
-    .checkbox-container label {
-        display: inline-flex;
-        align-items: center;
-        height: 24px;
-    }
+        /* Иконка чекбокса в завершенных задачах */
+        .todo-item[data-completed="true"] .toggle-btn {
+            opacity: 0.9;
+        }
 
-    /* Стили для активного/неактивного состояния */
-    #notify_at {
-        transition: all 0.2s ease;
-    }
+        /* Inline редактирование */
+        .edit-mode-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
 
-    /* Активное состояние */
-    #notify_at:not(:disabled) {
-        opacity: 1;
-        cursor: text;
-        background-color: rgba(9, 9, 11, 0.5); /* bg-zinc-950/50 */
-    }
+        .edit-mode-inputs input,
+        .edit-mode-inputs textarea {
+            width: 100%;
+            padding: 0.5rem;
+            background: rgba(39, 39, 42, 0.5);
+            border: 1px solid rgba(63, 63, 70, 0.5);
+            border-radius: 0.375rem;
+            color: #f4f4f5;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
 
-    /* Неактивное состояние */
-    #notify_at:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-        background-color: rgba(
-            9,
-            9,
-            11,
-            0.3
-        ); /* Более темный фон для неактивного */
-    }
+        .edit-mode-inputs input:focus,
+        .edit-mode-inputs textarea:focus {
+            outline: none;
+            border-color: rgba(139, 92, 246, 0.5);
+            background: rgba(39, 39, 42, 0.8);
+        }
 
-    /* Для выравнивания высоты блоков */
-    .space-y-2 > * + * {
-        margin-top: 0.5rem;
-    }
+        .edit-mode-inputs textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
 
-    /* Убираем любые скрывающие стили */
-    #notify_at {
-        display: block !important;
-        visibility: visible !important;
-    }
-</style>
+        .edit-mode-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
 
-{% endblock %}
+        .edit-mode-buttons button {
+            flex: 1;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: 0.375rem;
+            transition: all 0.2s;
+        }
+
+        .save-edit-btn {
+            background: linear-gradient(to right, #7c3aed, #9333ea);
+            color: white;
+        }
+
+        .save-edit-btn:hover:not(:disabled) {
+            background: linear-gradient(to right, #6d28d9, #7e22ce);
+        }
+
+        .save-edit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .cancel-edit-btn-inline {
+            background: rgba(63, 63, 70, 0.8);
+            color: #f4f4f5;
+        }
+
+        .cancel-edit-btn-inline:hover {
+            background: rgba(82, 82, 91, 0.8);
+        }
+
+        .edit-mode-label {
+            font-size: 0.75rem;
+            color: #a1a1aa;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        /* Анимация однократного подпрыгивания */
+        @keyframes bounce-once {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .animate-bounce-once {
+            animation: bounce-once 0.5s ease;
+        }
+
+        /* Анимация однократного пульса */
+        @keyframes pulse-once {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .animate-pulse-once {
+            animation: pulse-once 1s ease-in-out;
+        }
+
+        /* Анимация появления */
+        @keyframes slideInUp {
+            from {
+                transform: translateY(10px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Анимация исчезновения */
+        @keyframes slideOutUp {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-10px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+
+        /* Анимация вставки задачи */
+        @keyframes highlightInsert {
+            0% {
+                background-color: rgba(16, 185, 129, 0.1);
+            }
+            50% {
+                background-color: rgba(16, 185, 129, 0.3);
+            }
+            100% {
+                background-color: rgba(16, 185, 129, 0.1);
+            }
+        }
+
+        .task-preview {
+            animation: highlightInsert 2s ease-in-out;
+        }
+
+        /* Анимация стрелки */
+        .insert-arrow {
+            animation: float 1.5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Стили для сообщения об успехе */
+        #success-message {
+            background: linear-gradient(
+                135deg,
+                rgba(16, 185, 129, 0.1) 0%,
+                rgba(5, 150, 105, 0.05) 100%
+            );
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.1);
+        }
+
+        /* Анимация для checkbox при успехе */
+        .success-checkbox {
+            animation: checkmark-pop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes checkmark-pop {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Убираем мигание обводки */
+        #notify_at {
+            transition:
+                border-color 0.2s ease,
+                opacity 0.2s ease;
+        }
+
+        #notify_at:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        #notify_at:not(:disabled) {
+            opacity: 1;
+            cursor: text;
+        }
+
+        #notify_at:focus:not(:disabled) {
+            border-color: rgba(139, 92, 246, 0.5) !important;
+            box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.2) !important;
+            outline: none !important;
+        }
+
+        /* Выравнивание чекбокса */
+        #enable-notify {
+            vertical-align: middle;
+            margin-top: -1px;
+        }
+
+        .checkbox-container label {
+            display: inline-flex;
+            align-items: center;
+            height: 24px;
+        }
+
+        #notify_at {
+            transition: all 0.2s ease;
+            display: block !important;
+            visibility: visible !important;
+        }
+
+        #notify_at:not(:disabled) {
+            opacity: 1;
+            cursor: text;
+            background-color: rgba(9, 9, 11, 0.5);
+        }
+
+        #notify_at:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background-color: rgba(9, 9, 11, 0.3);
+        }
+
+        /* Toast уведомление */
+        .success-toast {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 1000;
+            background: rgba(16, 185, 129, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            border-radius: 12px;
+            padding: 12px 16px;
+            box-shadow: 0 20px 60px rgba(16, 185, 129, 0.15);
+            transform: translateX(100%);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            min-width: 300px;
+            max-width: 400px;
+        }
+
+        .success-toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .success-toast::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(16, 185, 129, 0.1),
+                rgba(16, 185, 129, 0)
+            );
+            border-radius: inherit;
+            z-index: -1;
+        }
+
+        @keyframes checkmark-pop {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .animate-checkmark-pop {
+            animation: checkmark-pop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* Анимация появления задачи */
+        @keyframes taskAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-task-appear {
+            opacity: 0;
+            transform: translateY(-10px);
+            animation: taskAppear 0.4s ease forwards;
+        }
+
+        /* Убираем старое сообщение успеха */
+        #success-message {
+            display: none !important;
+        }
+    </style>
+
+    {% endblock %}
+</div>

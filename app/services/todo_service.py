@@ -23,7 +23,8 @@ def convert_datetimes_to_utc(
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=tz)
 
-        data[field] = dt.astimezone(timezone.utc).replace(tzinfo=None)
+        # Сохраняем timezone info, чтобы PostgreSQL и SQLAlchemy знали, что это UTC
+        data[field] = dt.astimezone(timezone.utc)
 
     return data
 
@@ -40,8 +41,6 @@ async def create_todo(
     todo_dict = convert_datetimes_to_utc(todo_dict, user_timezone)
 
     try:
-        # УБРАТЬ async with session.begin(): - сессия уже в транзакции
-
         # Создаем задачу
         todo = await todo_crud.create_task(
             session,
@@ -58,5 +57,42 @@ async def create_todo(
 
     except Exception as e:
         print("TRANSACTION ERROR:", e)
+        await session.rollback()  # ✅ Явный rollback при ошибке
+        raise
+
+
+async def update_todo(
+    session: AsyncSession,
+    todo_id: int,
+    todo_in: TodoIn,
+    user: User,
+):
+    todo_dict = todo_in.model_dump()
+    user_timezone = todo_dict.get("user_timezone", "UTC")
+
+    # ⏱ конвертация времени → UTC
+    todo_dict = convert_datetimes_to_utc(todo_dict, user_timezone)
+
+    try:
+        # Удаляем поле user_timezone перед обновлением
+        todo_dict.pop("user_timezone", None)
+
+        # Обновляем задачу
+        updated_todo = await todo_crud.update_todo(session, todo_id, todo_dict)
+
+        # Проверяем что задача найдена
+        if not updated_todo:
+            raise ValueError(f"Todo with id {todo_id} not found")
+
+        # Обновляем таймзону пользователя, если изменилась
+        if user_timezone and user_timezone != user.timezone:
+            user.timezone = user_timezone
+            session.add(user)
+            await session.flush()  # ✅ Сохраняем изменения пользователя
+
+        return updated_todo
+
+    except Exception as e:
+        print("UPDATE TRANSACTION ERROR:", e)
         await session.rollback()  # ✅ Явный rollback при ошибке
         raise

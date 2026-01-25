@@ -9,11 +9,13 @@ if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 
 from app.crud.todo import get_todo
 from app.crud.user import get_user_by_id
 from app.db.session import async_session  # твой async session maker
 from celery_worker.celery_app import celery_app
+from celery_worker.utils.todos_utils import format_timedelta
 from tg_bot.services.telegram import send_telegram_message
 
 
@@ -25,11 +27,15 @@ async def _notify(todo_id: int, user_id: int):
             user = await get_user_by_id(session, user_id)
             if not todo or not user or not user.telegram_chat_id:
                 return False
+
+            now = datetime.now(timezone.utc)
+            time_left = format_timedelta(todo.due_at - now)
+
             return await send_telegram_message(
                 user.telegram_chat_id,
-                f"👤 <b>{user.username}</b>\n⏰ Напоминание о задаче, осталось 10 минут:\n"
-                f"<b>{todo.title}</b>\n"
-                f"{todo.description if todo.description else ''}",
+                f"👤 <b>{user.username}</b>\n⏰ Напоминание о задаче, осталось {time_left}:\n"
+                f"📝 <b>{todo.title}</b>\n"
+                f"{'✏️' + todo.description if todo.description else ''}",
             )
     except Exception:
         return False
