@@ -69,13 +69,6 @@ async def add_todo(
         user=current_user,
     )
 
-    # 🔔 Celery — уже в UTC
-    if todo_obj.notify_at and current_user.telegram_chat_id:
-        notify_todo_deadline.apply_async(
-            args=(todo_obj.id, current_user.id),
-            eta=todo_obj.notify_at,
-        )
-
     return {
         "id": todo_obj.id,
         "title": todo_obj.title,
@@ -145,13 +138,6 @@ async def update_todo(
         user=current_user,
     )
 
-    # Планируем уведомление если нужно
-    if updated_todo.notify_at and current_user.telegram_chat_id:
-        notify_todo_deadline.apply_async(
-            args=(updated_todo.id, current_user.id),
-            eta=updated_todo.notify_at,
-        )
-
     return {
         "id": updated_todo.id,
         "title": updated_todo.title,
@@ -174,14 +160,24 @@ async def delete_todo(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated"
         )
 
-    todo = await crud.get_todo(session, todo_id)
-    if not todo:
-        raise HTTPException(status_code=404, detail="Todo not found")
+    try:
+        success = await todo_service.delete_todo_with_notifications(
+            session=session,
+            todo_id=todo_id,
+            user=current_user,
+        )
 
-    if todo.owner_id != current_user.id:
+        if not success:
+            raise HTTPException(status_code=404, detail="Todo not found")
+
+        return {"status": "ok", "message": "Todo deleted successfully"}
+
+    except PermissionError:
         raise HTTPException(
             status_code=403, detail="Not authorized to delete this todo"
         )
-
-    await crud.delete_todo(session, todo_id)
-    return {"status": "ok"}
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Todo not found")
+    except Exception as e:
+        print(f"Error deleting todo {todo_id}: {e}")
+        raise HTTPException(status_code=500, detail="Internal server error")
